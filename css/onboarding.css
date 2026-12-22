@@ -1,0 +1,404 @@
+.onboarding-dialog {
+  width: min(580px, calc(100vw - 28px));
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px);
+}
+
+.onboarding-card {
+  display: flex;
+  max-height: inherit;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(16px, 4vw, 25px);
+  text-align: left;
+}
+
+.onboarding-header,
+.onboarding-progress,
+.onboarding-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.onboarding-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.onboarding-brand img {
+  width: 34px;
+  height: 34px;
+}
+
+.onboarding-skip {
+  min-height: 44px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.onboarding-progress {
+  gap: 10px;
+}
+
+.onboarding-progress-track {
+  height: 5px;
+  flex: 1 1 auto;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--color-green-soft);
+}
+
+.onboarding-progress-track span {
+  display: block;
+  width: 14.28%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-green);
+  transition: width 180ms ease;
+}
+
+.onboarding-progress p {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.onboarding-scenes {
+  min-height: 340px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.onboarding-scene {
+  min-height: 100%;
+  text-align: center;
+}
+
+.onboarding-scene.is-current {
+  animation: onboarding-scene-in 180ms ease both;
+}
+
+.onboarding-scene .dialog-eyebrow {
+  margin: 4px 0 5px;
+}
+
+.onboarding-scene h2 {
+  margin: 0 0 7px;
+  color: var(--color-text);
+  font-size: clamp(21px, 5vw, 28px);
+  letter-spacing: -0.7px;
+}
+
+.onboarding-scene .dialog-description {
+  max-width: 430px;
+  margin: 0 auto 13px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.onboarding-art {
+  position: relative;
+  display: grid;
+  height: 170px;
+  place-items: center;
+  overflow: hidden;
+  margin: 0 -7px 8px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--color-green-soft), var(--color-surface-soft));
+}
+
+.onboarding-art img {
+  width: min(330px, 90%);
+  max-height: 168px;
+  animation: onboarding-float 2.8s ease-in-out infinite;
+}
+
+.onboarding-art[data-mood="worried"] img {
+  transform: rotate(-2deg);
+  animation-name: onboarding-worry;
+}
+
+.onboarding-speech-bubble {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  max-width: 165px;
+  padding: 8px 11px;
+  border: 1px solid var(--color-border);
+  border-radius: 13px 13px 3px 13px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 650;
+  box-shadow: var(--color-shadow);
+  animation: onboarding-bubble-in 230ms ease both;
+}
+
+.onboarding-coin {
+  position: absolute;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 2px solid #f8d879;
+  border-radius: 50%;
+  background: #eab839;
+  color: #694a09;
+  font-size: 10px;
+  font-weight: 800;
+  animation: onboarding-coin-float 1.8s ease-in-out infinite alternate;
+}
+
+.onboarding-coin-one {
+  right: 24%;
+  bottom: 23px;
+}
+
+.onboarding-coin-two {
+  right: 17%;
+  bottom: 42px;
+  animation-delay: 400ms;
+}
+
+.onboarding-name-field {
+  max-width: 340px;
+  margin: 12px auto 0;
+  text-align: left;
+}
+
+.onboarding-name-field input {
+  min-height: 44px;
+}
+
+.onboarding-count-total {
+  margin: 7px 0;
+  color: var(--color-green);
+  font-size: clamp(32px, 9vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.onboarding-demo {
+  max-width: 400px;
+  margin: 22px auto 0;
+}
+
+.onboarding-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 20px 0 14px;
+}
+
+.onboarding-demo-grid button {
+  min-width: 0;
+  min-height: 50px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface-soft);
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.onboarding-demo-grid button[aria-pressed="true"] {
+  border-color: var(--color-green);
+  background: var(--color-green);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.onboarding-demo-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--color-green-soft);
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.onboarding-demo-total strong {
+  color: var(--color-green-dark);
+  font-size: 19px;
+}
+
+.onboarding-demo-feedback {
+  min-height: 18px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.onboarding-feature-art {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 9px;
+  max-width: 390px;
+  margin: 30px auto 18px;
+}
+
+.onboarding-feature-art span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  margin: auto;
+  border-radius: 14px;
+  background: var(--color-green-soft);
+  color: var(--color-green-dark);
+  animation: onboarding-feature-pop 260ms ease both;
+}
+
+.onboarding-feature-art span:nth-child(2) { animation-delay: 35ms; }
+.onboarding-feature-art span:nth-child(3) { animation-delay: 70ms; }
+.onboarding-feature-art span:nth-child(4) { animation-delay: 105ms; }
+.onboarding-feature-art span:nth-child(5) { animation-delay: 140ms; }
+.onboarding-feature-art span:nth-child(6) { animation-delay: 175ms; }
+
+.onboarding-feature-list {
+  display: grid;
+  gap: 7px;
+  max-width: 390px;
+  margin: 15px auto 0;
+  text-align: left;
+}
+
+.onboarding-feature-list p {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--color-surface-soft);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.onboarding-feature-list strong {
+  color: var(--color-text);
+}
+
+.onboarding-dots {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.onboarding-dots span {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: var(--color-border);
+  transition: width 160ms ease, background 160ms ease;
+}
+
+.onboarding-dots span.is-current {
+  width: 23px;
+  background: var(--color-green);
+}
+
+.onboarding-controls {
+  padding-top: 5px;
+  border-top: 1px solid var(--color-border);
+}
+
+.onboarding-controls .dialog-button {
+  min-height: 48px;
+}
+
+.onboarding-controls #onboarding-continue,
+.onboarding-controls #continue-welcome {
+  margin-left: auto;
+}
+
+.onboarding-card [hidden] {
+  display: none !important;
+}
+
+@keyframes onboarding-scene-in {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes onboarding-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes onboarding-worry {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg) translateY(-2px); }
+}
+
+@keyframes onboarding-bubble-in {
+  from { opacity: 0; transform: translateY(5px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes onboarding-coin-float {
+  from { transform: translateY(5px) rotate(-8deg); }
+  to { transform: translateY(-4px) rotate(8deg); }
+}
+
+@keyframes onboarding-feature-pop {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 480px) {
+  .onboarding-card {
+    padding: 14px 15px;
+    gap: 7px;
+  }
+
+  .onboarding-scenes {
+    min-height: min(62dvh, 470px);
+  }
+
+  .onboarding-art {
+    height: 145px;
+  }
+
+  .onboarding-art img {
+    max-height: 145px;
+  }
+
+  .onboarding-feature-art {
+    margin: 16px auto 12px;
+  }
+
+  .onboarding-feature-art span {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-card *,
+  .coin-drop-effect {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

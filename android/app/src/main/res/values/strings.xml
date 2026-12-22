@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Save365</string>
+    <string name="title_activity_main">Save365</string>
+    <string name="package_name">com.kunalraj.save365</string>
+    <string name="custom_url_scheme">com.kunalraj.save365</string>
+</resources>

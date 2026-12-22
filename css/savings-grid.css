@@ -1,0 +1,358 @@
+.savings-view-toolbar {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+
+.savings-view-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(78px, 1fr));
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: var(--color-surface-soft);
+}
+
+.savings-view-button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.savings-view-button:hover {
+  color: var(--color-green-dark);
+}
+
+.savings-view-button.is-selected {
+  background: var(--color-green);
+  box-shadow: 0 2px 6px rgba(13, 75, 49, 0.14);
+  color: var(--color-on-green);
+}
+
+.savings-view-button:focus-visible,
+.month-nav-button:focus-visible,
+.month-select:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: 2px;
+}
+
+.monthly-view-toolbar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.monthly-view-toolbar[hidden],
+.monthly-challenge-summary[hidden] {
+  display: none;
+}
+
+.month-nav-button {
+  display: grid;
+  width: 44px;
+  min-height: 44px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, opacity 150ms ease;
+}
+
+.month-nav-button:hover:not(:disabled) {
+  border-color: var(--color-green);
+  background: var(--color-green-pale);
+}
+
+.month-nav-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.month-nav-chevron {
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.month-nav-chevron.is-previous {
+  transform: rotate(225deg);
+}
+
+.month-select-label {
+  min-width: 0;
+}
+
+.month-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 36px 0 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.monthly-challenge-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 0.78fr);
+  gap: 15px 20px;
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface-soft);
+}
+
+.monthly-summary-heading {
+  grid-column: 1 / -1;
+}
+
+.monthly-summary-heading .eyebrow {
+  margin-bottom: 5px;
+}
+
+.monthly-summary-heading h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+
+.monthly-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.monthly-summary-stat {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.monthly-summary-stat span,
+.monthly-progress-label,
+.monthly-tile-progress {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.monthly-summary-stat strong {
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.monthly-progress-row {
+  align-self: center;
+  min-width: 0;
+}
+
+.monthly-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.monthly-progress-label strong {
+  flex: 0 0 auto;
+  color: var(--color-green-dark);
+  font-size: 11px;
+}
+
+.monthly-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--color-border);
+}
+
+.monthly-progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-green);
+  transition: width 180ms ease;
+}
+
+.monthly-tile-progress {
+  margin: 7px 0 0;
+}
+
+.amount-grid.is-date-view,
+.amount-grid.is-monthly-view {
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 8px;
+}
+
+.amount-grid.is-view-entering {
+  animation: savings-grid-enter 160ms ease-out both;
+}
+
+@keyframes savings-grid-enter {
+  from {
+    opacity: 0.78;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.amount-grid.is-date-view .amount-tile,
+.amount-grid.is-monthly-view .amount-tile {
+  position: relative;
+  min-height: 60px;
+  grid-template-rows: auto auto;
+  padding: 6px 5px;
+}
+
+.amount-grid.is-date-view .amount-value,
+.amount-grid.is-monthly-view .amount-value {
+  align-self: end;
+}
+
+.challenge-date-label {
+  grid-column: 1 / -1;
+  color: var(--color-text-faint);
+  font-size: 8px;
+  font-weight: 550;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.amount-grid.is-date-view .amount-tile.is-saved .challenge-date-label,
+.amount-grid.is-monthly-view .amount-tile.is-saved .challenge-date-label {
+  color: var(--color-on-green);
+  opacity: 0.82;
+}
+
+.amount-grid .amount-tile.is-today:not(.is-saved) {
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 2px var(--color-green-soft);
+  color: var(--color-green-dark);
+}
+
+.amount-grid .amount-tile.is-today.is-saved {
+  outline: 2px solid var(--color-green-dark);
+  outline-offset: 1px;
+}
+
+.dialog-challenge-date {
+  margin: 4px 0 0;
+  color: var(--color-green-dark);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.dialog-date-guidance {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  background: var(--color-green-pale);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .monthly-challenge-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .monthly-summary-heading {
+    grid-column: auto;
+  }
+
+  .monthly-summary-stats {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .savings-view-toolbar {
+    margin-top: 13px;
+  }
+
+  .savings-view-switch {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .savings-view-button {
+    padding: 0 8px;
+  }
+
+  .monthly-view-toolbar {
+    gap: 8px;
+  }
+
+  .monthly-challenge-summary {
+    gap: 13px;
+    padding: 14px;
+  }
+
+  .monthly-summary-stats {
+    gap: 11px 9px;
+  }
+
+  .monthly-summary-stat span {
+    font-size: 9px;
+  }
+
+  .monthly-summary-stat strong {
+    font-size: 13px;
+  }
+
+  .amount-grid.is-date-view,
+  .amount-grid.is-monthly-view {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 6px;
+  }
+
+  .amount-grid.is-date-view .amount-tile,
+  .amount-grid.is-monthly-view .amount-tile {
+    min-height: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .savings-view-button,
+  .month-nav-button,
+  .monthly-progress-fill {
+    transition-duration: 0.01ms;
+  }
+
+  .amount-grid.is-view-entering {
+    animation: none;
+  }
+}

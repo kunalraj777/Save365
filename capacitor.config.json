@@ -1,0 +1,21 @@
+{
+  "appId": "com.kunalraj.save365",
+  "appName": "Save365",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_save365",
+      "iconColor": "#14845A"
+    },
+    "SplashScreen": {
+      "launchShowDuration": 250,
+      "launchFadeOutDuration": 150,
+      "launchAutoHide": true,
+      "backgroundColor": "#14845A",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DEFAULT"
+    }
+  }
+}

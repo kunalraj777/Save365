@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f7f5">
+    <meta name="description" content="Save365 — small savings, big dreams. Your yearly savings challenge dashboard.">
+    <title>Save365 — Small savings. Big dreams.</title>
+    <link rel="icon" href="assets/icons/save365-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/savings-grid.css">
+    <link rel="stylesheet" href="css/analytics.css">
+    <link rel="stylesheet" href="css/smart-savings.css">
+    <link rel="stylesheet" href="css/achievements.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/onboarding.css">
+    <link rel="stylesheet" href="css/mobile-home.css">
+    <script src="js/storage.js" defer></script>
+    <script src="js/calendar-utils.js" defer></script>
+    <script src="js/streaks.js" defer></script>
+    <script src="js/levels.js" defer></script>
+    <script src="js/achievement-definitions.js" defer></script>
+    <script src="js/achievements.js" defer></script>
+    <script src="js/savings-recommendations.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <!-- CAPACITOR_NATIVE_BRIDGE -->
+    <script src="js/onboarding.js" defer></script>
+    <script src="js/reminders.js" defer></script>
+    <script src="js/settings.js" defer></script>
+    <script src="js/history.js" defer></script>
+    <script src="js/vendor/chart.umd.min.js" defer></script>
+    <script src="js/analytics-calculations.js" defer></script>
+    <script src="js/analytics.js" defer></script>
+    <script src="js/smart-savings.js" defer></script>
+    <script src="js/home-actions.js" defer></script>
+    <script src="js/achievements-ui.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+      </symbol>
+      <symbol id="icon-history" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/>
+        <path d="M3 3v5h5m4-1v5l3 2"/>
+      </symbol>
+      <symbol id="icon-backup" viewBox="0 0 24 24">
+        <path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/>
+      </symbol>
+      <symbol id="icon-analytics" viewBox="0 0 24 24">
+        <path d="M4 19V5m0 14h17"/>
+        <path d="m7 15 4-4 3 2 6-7"/>
+      </symbol>
+      <symbol id="icon-more" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="1"/>
+        <circle cx="12" cy="12" r="1"/>
+        <circle cx="19" cy="12" r="1"/>
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+      </symbol>
+      <symbol id="icon-wallet" viewBox="0 0 24 24">
+        <path d="M20 8V5a2 2 0 0 0-2-2H5a3 3 0 0 0 0 6h15v11H5a3 3 0 0 1-3-3V6"/>
+        <path d="M20 12h-5a2 2 0 0 0 0 4h5"/>
+        <path d="M16 14h.01"/>
+      </symbol>
+      <symbol id="icon-save" viewBox="0 0 24 24">
+        <path d="M12 3v12m0 0 5-5m-5 5-5-5"/>
+        <path d="M5 17v3h14v-3"/>
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M7 7h10v10"/>
+      </symbol>
+      <symbol id="icon-sparkle" viewBox="0 0 24 24">
+        <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/>
+        <path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6"/>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-4-4"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m18 6-12 12M6 6l12 12"/>
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5"/>
+        <path d="M5 19h14"/>
+      </symbol>
+      <symbol id="icon-trophy" viewBox="0 0 24 24">
+        <path d="M8 21h8m-4-4v4m-5-18h10v5a5 5 0 0 1-10 0V3Z"/>
+        <path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/>
+      </symbol>
+      <symbol id="icon-flame" viewBox="0 0 24 24">
+        <path d="M12 22a7 7 0 0 0 7-7c0-4-3-7-5-10 0 3-2 4-3 5-1-2-2-4-2-6-3 3-5 7-5 11a8 8 0 0 0 8 7Z"/>
+        <path d="M12 22a4 4 0 0 0 4-4c0-2-2-4-3-5 0 2-1 3-2 4-1-1-1-2-1-3-1 1-2 3-2 4a4 4 0 0 0 4 4Z"/>
+      </symbol>
+      <symbol id="icon-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="5"/>
+        <circle cx="12" cy="12" r="1"/>
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2"/>
+        <path d="M16 3v4M8 3v4M3 10h18"/>
+      </symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24">
+        <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand brand-sidebar" href="#home" data-view="home" aria-label="Save365 home">
+          <img src="assets/icons/save365-mark.svg" alt="" width="42" height="42">
+          <span class="brand-copy">
+            <span class="brand-name">Save<span>365</span></span>
+            <span class="brand-tagline">Small savings. Big dreams.</span>
+          </span>
+        </a>
+
+        <p class="nav-label">MENU</p>
+        <nav class="primary-nav" aria-label="Primary">
+          <button class="nav-link is-active" type="button" data-view="home" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-link" type="button" data-view="history">
+            <svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg>
+            <span>History</span>
+          </button>
+          <button class="nav-link" type="button" data-view="analytics">
+            <svg class="icon" aria-hidden="true"><use href="#icon-analytics"></use></svg>
+            <span>Analytics</span>
+          </button>
+          <button class="nav-link" type="button" data-view="more">
+            <svg class="icon" aria-hidden="true"><use href="#icon-more"></use></svg>
+            <span>More</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg></span>
+          <p>Every little bit adds up.</p>
+          <span>One day at a time.</span>
+        </div>
+        <p class="sidebar-footer">A little progress, every day.</p>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <a class="brand brand-mobile" href="#home" data-view="home" aria-label="Save365 home">
+            <img src="assets/icons/save365-mark.svg" alt="" width="38" height="38">
+            <span class="brand-copy">
+              <span class="brand-name">Save<span>365</span></span>
+              <span class="brand-tagline">Small savings. Big dreams.</span>
+            </span>
+          </a>
+          <div class="topbar-spacer"></div>
+          <label class="year-control">
+            <span class="visually-hidden">Challenge year</span>
+            <select id="year-select" aria-label="Challenge year"></select>
+          </label>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+            <svg class="icon sun-icon" aria-hidden="true"><use href="#icon-sun"></use></svg>
+            <svg class="icon moon-icon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+          </button>
+          <button class="icon-button notification-button" id="notification-button" type="button"
+            aria-label="Open daily reminder settings" aria-expanded="false" aria-controls="reminder-settings-panel">
+            <svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg>
+            <span class="notification-dot" aria-hidden="true"></span>
+          </button>
+          <aside class="reminder-settings-panel" id="reminder-settings-panel" role="region"
+            aria-labelledby="reminder-settings-title" aria-hidden="true" hidden>
+            <section class="card settings-card reminder-settings-card">
+              <div class="settings-card-heading"><span class="settings-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg></span><div><h2 id="reminder-settings-title">Daily savings reminder</h2><p>Android uses local notifications. Web reminders run while Save365 is open.</p></div></div>
+              <label class="settings-switch"><span><strong>Enable daily reminder</strong><small>We skip reminders after a savings entry today or a completed challenge.</small></span><input id="settings-reminder-enabled" type="checkbox"></label>
+              <div class="settings-reminder-controls">
+                <label class="settings-field" for="settings-reminder-time">Reminder time
+                  <input id="settings-reminder-time" type="time" value="09:00">
+                </label>
+                <button class="dialog-button dialog-button-secondary" id="test-reminder" type="button">Test reminder</button>
+              </div>
+              <p class="settings-note">Web reminders run while Save365 is open. Android local reminders can run in the background but may be delayed by battery settings.</p>
+            </section>
+          </aside>
+          <button class="profile-control" id="profile-control" type="button" data-view="settings" aria-label="Guest profile. Open Settings">
+            <span class="profile-name" id="header-profile-name">Guest</span>
+            <span class="profile-avatar" id="profile-avatar" aria-hidden="true">G</span>
+          </button>
+        </header>
+
+        <div class="page-content">
+          <section class="view-section is-active" id="home-section" data-section="home" aria-labelledby="home-title">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow">YOUR SAVINGS JOURNEY</p>
+                <h1 id="home-title">A fresh start, <span>every day.</span></h1>
+                <p class="welcome-copy" id="home-motivational-copy">Small steps today can make a big difference tomorrow.</p>
+              </div>
+              <div class="year-pill">
+                <span class="year-pill-dot" aria-hidden="true"></span>
+                <span><strong id="challenge-year-label">2026</strong> challenge</span>
+              </div>
+            </div>
+
+            <section class="overview-grid" aria-label="Savings overview">
+              <article class="card balance-card">
+                <div class="card-heading">
+                  <span class="card-icon balance-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg></span>
+                  <span class="card-kicker">TOTAL SAVED</span>
+                  <button class="subtle-icon-button" id="privacy-toggle" type="button" aria-label="Hide savings amounts" aria-pressed="false" title="Hide savings amounts">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-eye"></use></svg>
+                  </button>
+                </div>
+                <p class="balance-amount" id="total-saved">₹0</p>
+                <p class="card-footnote">Your effort, adding up over time</p>
+                <div class="balance-decoration" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </article>
+
+              <article class="card progress-card">
+                <div class="progress-topline">
+                  <div>
+                    <p class="card-kicker">ANNUAL GOAL</p>
+                    <p class="goal-amount" id="annual-target">₹66,795</p>
+                  </div>
+                  <div class="progress-percent" id="goal-percent"><span id="goal-percent-number">0</span><span>%</span></div>
+                </div>
+                <div class="progress-track" id="goal-progress" role="progressbar" aria-label="Annual savings goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <span class="progress-fill"></span>
+                </div>
+                <div class="progress-labels">
+                  <span id="saved-label">₹0 saved</span>
+                  <span id="remaining-label">₹66,795 to go</span>
+                </div>
+                <div class="progress-divider"></div>
+                <div class="progress-stat">
+                  <span class="stat-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span>
+                  <span><strong id="completed-count">0</strong> amounts completed</span>
+                  <span class="stat-separator" aria-hidden="true"></span>
+                  <span><strong id="remaining-count">365</strong> left</span>
+                </div>
+              </article>
+            </section>
+            <div class="home-actions">
+              <button class="home-start-saving" id="start-saving" type="button" aria-label="Start saving and open your challenge amounts">
+                <svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg>
+                <span>Start Saving</span>
+                <svg class="icon home-action-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </button>
+              <button class="home-smart-shortcut" type="button" data-view="smart-savings">
+                <svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+                Smart Savings
+              </button>
+              <div class="quick-save">
+                <label for="quick-save-budget">Quick suggestion budget</label>
+                <div class="quick-save-presets" aria-label="Quick budget choices">
+                  <button type="button" data-budget="20">₹20</button>
+                  <button type="button" data-budget="50">₹50</button>
+                  <button type="button" data-budget="100">₹100</button>
+                  <button type="button" data-budget="200">₹200</button>
+                </div>
+                <div class="quick-save-controls">
+                  <span aria-hidden="true">₹</span>
+                  <input id="quick-save-budget" type="number" min="1" max="66795" step="1" value="100" inputmode="numeric">
+                  <button id="quick-save-suggest" type="button">Surprise me</button>
+                </div>
+                <p id="quick-save-result" role="status" aria-live="polite">A suggestion never saves until you confirm it.</p>
+                <button class="quick-save-review" id="quick-save-review" type="button" hidden>Review amount</button>
+              </div>
+            </div>
+
+            <section class="stats-grid" aria-label="Challenge statistics">
+              <article class="card mini-stat">
+                <span class="mini-stat-icon green-soft"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span>
+                <div>
+                  <p class="mini-stat-label">Completed amounts</p>
+                  <p class="mini-stat-value"><span id="completed-summary">0</span><small> of <span id="days-total">365</span></small></p>
+                </div>
+              </article>
+              <article class="card mini-stat">
+                <span class="mini-stat-icon amber-soft"><svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg></span>
+                <div>
+                  <p class="mini-stat-label">Amounts remaining</p>
+                  <p class="mini-stat-value" id="remaining-summary">365</p>
+                </div>
+              </article>
+              <article class="card mini-stat">
+                <span class="mini-stat-icon blue-soft"><svg class="icon" aria-hidden="true"><use href="#icon-flame"></use></svg></span>
+                <div>
+                  <p class="mini-stat-label" id="home-daily-streak-label">Daily streak</p>
+                  <p class="mini-stat-value"><span id="home-current-streak">0</span> <small>days</small></p>
+                </div>
+              </article>
+            </section>
+
+            <article class="card savings-companion" id="savings-companion" aria-labelledby="companion-title">
+              <div class="companion-art" id="companion-art" aria-hidden="true">
+                <svg viewBox="0 0 120 100" role="img">
+                  <ellipse cx="60" cy="91" rx="38" ry="7" fill="var(--color-green-soft)"/>
+                  <path id="companion-stem" d="M60 88V58" fill="none" stroke="#16845B" stroke-width="7" stroke-linecap="round"/>
+                  <path id="companion-leaf-left" d="M60 70C42 68 36 56 38 47c14 1 24 8 22 23Z" fill="#16845B"/>
+                  <path id="companion-leaf-right" d="M60 62c16-2 23-13 21-23-14 1-23 8-21 23Z" fill="#46A77F"/>
+                  <circle id="companion-crown" cx="60" cy="40" r="18" fill="#E7B849" display="none"/>
+                </svg>
+              </div>
+              <div class="companion-copy">
+                <p class="eyebrow">YOUR SAVINGS COMPANION</p>
+                <h2 id="companion-title">Every rupee helps you grow.</h2>
+                <p id="companion-stage">Seed stage</p>
+              </div>
+              <strong class="companion-percent" id="companion-percent">0%</strong>
+            </article>
+
+            <details class="card home-gamification-card" id="home-momentum" aria-labelledby="home-gamification-title" open>
+              <summary class="home-gamification-heading">
+                <div>
+                  <p class="eyebrow">SMALL STEPS ADD UP</p>
+                  <h2 id="home-gamification-title">Your momentum</h2>
+                </div>
+                <span class="momentum-toggle" aria-hidden="true"></span>
+              </summary>
+              <button class="text-action home-achievements-link" type="button" data-view="achievements">
+                View achievements <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </button>
+              <div class="home-gamification-grid">
+                <div class="home-level-summary">
+                  <span class="gamification-mini-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trophy"></use></svg></span>
+                  <div class="home-level-copy">
+                    <span class="home-gamification-label">Current level</span>
+                    <strong id="home-level-name">Beginner</strong>
+                    <div class="home-level-track" id="home-level-progress" role="progressbar"
+                      aria-label="Progress to next savings level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                      <span id="home-level-progress-fill"></span>
+                    </div>
+                    <small id="home-level-next">Start saving to reach Starter.</small>
+                  </div>
+                </div>
+                <div class="home-weekly-summary">
+                  <span class="gamification-mini-icon"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg></span>
+                  <div>
+                    <span class="home-gamification-label">Weekly consistency</span>
+                    <strong id="home-weekly-streak">0 weeks</strong>
+                    <small id="home-weekly-status">A week counts when you save at least once.</small>
+                  </div>
+                </div>
+                <div class="home-milestone-summary">
+                  <span class="gamification-mini-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg></span>
+                  <div>
+                    <span class="home-gamification-label">Next milestone</span>
+                    <strong id="home-next-milestone">Your first savings step</strong>
+                    <small id="home-next-milestone-progress">Every amount moves you forward.</small>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div id="home-challenge-slot">
+            <section class="card challenge-card" id="challenge-card" aria-labelledby="challenge-title">
+              <div class="challenge-header">
+                <div>
+                  <p class="eyebrow">ONE AMOUNT AT A TIME</p>
+                  <h2 id="challenge-title">Your challenge</h2>
+                  <p class="section-description">Choose an amount when you’re ready. Every number is a new opportunity.</p>
+                </div>
+                <button class="text-action" type="button" data-view="history">
+                  View history <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </button>
+              </div>
+
+              <div class="savings-view-toolbar">
+                <div class="savings-view-switch" id="savings-view-switch" role="group" aria-label="Savings grid view">
+                  <button class="savings-view-button is-selected" type="button" data-savings-view="amount" aria-pressed="true">Amount</button>
+                  <button class="savings-view-button" type="button" data-savings-view="date" aria-pressed="false">Date</button>
+                  <button class="savings-view-button" type="button" data-savings-view="monthly" aria-pressed="false">Monthly</button>
+                </div>
+              </div>
+
+              <div class="challenge-toolbar">
+                <div class="filter-group" role="group" aria-label="Filter challenge amounts">
+                  <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">All <span id="all-filter-count">365</span></button>
+                  <button class="filter-button" type="button" data-filter="pending" aria-pressed="false">Pending <span id="pending-filter-count">365</span></button>
+                  <button class="filter-button" type="button" data-filter="saved" aria-pressed="false">Saved <span id="saved-filter-count">0</span></button>
+                </div>
+                <label class="search-field">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                  <span class="visually-hidden">Search amounts or challenge dates</span>
+                  <input id="amount-search" type="search" maxlength="64" placeholder="Search amount or date" autocomplete="off">
+                  <button class="clear-search-button" id="clear-search" type="button" aria-label="Clear amount search" title="Clear search" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+                  </button>
+                </label>
+              </div>
+
+              <div class="monthly-view-toolbar" id="monthly-view-toolbar" hidden>
+                <button class="month-nav-button" id="previous-challenge-month" type="button" aria-label="Previous challenge month">
+                  <span class="month-nav-chevron is-previous" aria-hidden="true"></span>
+                </button>
+                <label class="month-select-label" for="challenge-month-select">
+                  <span class="visually-hidden">Challenge month</span>
+                  <select class="month-select" id="challenge-month-select"></select>
+                </label>
+                <button class="month-nav-button" id="next-challenge-month" type="button" aria-label="Next challenge month">
+                  <span class="month-nav-chevron" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <section class="monthly-challenge-summary" id="monthly-challenge-summary" aria-labelledby="monthly-summary-title" aria-live="polite" hidden>
+                <div class="monthly-summary-heading">
+                  <p class="eyebrow">MONTHLY CHALLENGE PROGRESS</p>
+                  <h3 id="monthly-summary-title"></h3>
+                </div>
+                <div class="monthly-summary-stats">
+                  <div class="monthly-summary-stat">
+                    <span>Monthly challenge target</span>
+                    <strong id="monthly-challenge-target"></strong>
+                  </div>
+                  <div class="monthly-summary-stat">
+                    <span>Completed challenge amount</span>
+                    <strong id="monthly-challenge-completed"></strong>
+                  </div>
+                  <div class="monthly-summary-stat">
+                    <span>Remaining challenge amount</span>
+                    <strong id="monthly-challenge-remaining"></strong>
+                  </div>
+                  <div class="monthly-summary-stat">
+                    <span>Completed tiles</span>
+                    <strong id="monthly-challenge-tiles"></strong>
+                  </div>
+                </div>
+                <div class="monthly-progress-row">
+                  <div class="monthly-progress-label">
+                    <span>Financial goal progress</span>
+                    <strong id="monthly-financial-percent"></strong>
+                  </div>
+                  <div class="monthly-progress-track" id="monthly-financial-progress" role="progressbar"
+                    aria-label="Monthly challenge financial progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span class="monthly-progress-fill"></span>
+                  </div>
+                  <p class="monthly-tile-progress" id="monthly-tile-percent"></p>
+                </div>
+              </section>
+
+              <div class="challenge-legend" aria-label="Tile status legend">
+                <span><i class="legend-dot pending-dot" aria-hidden="true"></i> Pending</span>
+                <span><i class="legend-dot saved-dot" aria-hidden="true"></i> Saved</span>
+                <span class="sample-note">Amounts are in rupees</span>
+              </div>
+
+              <div class="amount-grid" id="amount-grid" aria-label="Savings challenge amounts" tabindex="-1"></div>
+              <p class="empty-state" id="grid-empty-state" hidden>No amounts match your search.</p>
+              <div class="grid-footer">
+                <span id="grid-results-summary">Showing 365 of 365 amounts</span>
+                <span class="grid-footer-total">One unique amount per tile</span>
+              </div>
+              <p class="placeholder-note">Each amount can be saved once per challenge year. Undo a recent entry if needed.</p>
+            </section>
+            </div>
+
+            <footer class="page-footer">Made for your future self <span aria-hidden="true">·</span> Save365</footer>
+          </section>
+
+          <section class="view-section history-section" id="history-section" data-section="history" aria-labelledby="history-title" hidden>
+            <div class="history-heading-row">
+              <div>
+                <p class="eyebrow">YOUR JOURNEY</p>
+                <h1 id="history-title" tabindex="-1">Transaction history</h1>
+                <p class="welcome-copy">Every rupee has a story.</p>
+              </div>
+              <div class="year-pill">
+                <span class="year-pill-dot" aria-hidden="true"></span>
+                <span><strong id="history-year-label">2026</strong> challenge</span>
+              </div>
+            </div>
+
+            <section class="history-summary-grid" aria-label="Yearly transaction summary">
+              <article class="card history-summary-card">
+                <span class="history-summary-icon green-soft"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg></span>
+                <div><p class="mini-stat-label">Total saved</p><p class="history-summary-value" id="history-total-saved">₹0</p></div>
+              </article>
+              <article class="card history-summary-card">
+                <span class="history-summary-icon blue-soft"><svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg></span>
+                <div><p class="mini-stat-label">Transactions</p><p class="history-summary-value" id="history-transaction-count">0</p></div>
+              </article>
+              <article class="card history-summary-card">
+                <span class="history-summary-icon amber-soft"><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg></span>
+                <div><p class="mini-stat-label">Highest amount</p><p class="history-summary-value" id="history-highest-amount">₹0</p></div>
+              </article>
+              <article class="card history-summary-card">
+                <span class="history-summary-icon green-soft"><svg class="icon" aria-hidden="true"><use href="#icon-analytics"></use></svg></span>
+                <div><p class="mini-stat-label">Average amount</p><p class="history-summary-value" id="history-average-amount">₹0.00</p></div>
+              </article>
+            </section>
+
+            <section class="card history-panel" aria-labelledby="history-list-title">
+              <div class="history-panel-heading">
+                <div>
+                  <p class="eyebrow">SAVED WITH CARE</p>
+                  <h2 id="history-list-title">Your transactions</h2>
+                </div>
+                <div class="history-export-controls">
+                  <label class="visually-hidden" for="history-export-scope">Transactions to export</label>
+                  <select class="history-control" id="history-export-scope">
+                    <option value="filtered">Filtered results</option>
+                    <option value="all">All transactions</option>
+                  </select>
+                  <button class="history-export-button" id="history-export-button" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+                    Export CSV
+                  </button>
+                </div>
+              </div>
+
+              <div class="history-controls">
+                <label class="history-search">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+                  <span class="visually-hidden">Search transactions</span>
+                  <input id="history-search" type="search" placeholder="Search amount, note or date" autocomplete="off">
+                  <button class="history-search-clear" id="history-search-clear" type="button" aria-label="Clear transaction search" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+                  </button>
+                </label>
+                <label class="history-control-label" for="history-date-filter">Date</label>
+                <select class="history-control" id="history-date-filter">
+                  <option value="all">All dates</option>
+                  <option value="today">Today</option>
+                  <option value="last-7-days">Last 7 days</option>
+                  <option value="last-30-days">Last 30 days</option>
+                  <option value="this-month">This month</option>
+                  <option value="specific-month">Specific month</option>
+                  <option value="custom-range">Custom range</option>
+                </select>
+                <select class="history-control" id="history-month-filter" aria-label="Choose a savings month" hidden>
+                  <option value="">Choose month</option>
+                </select>
+                <label class="history-control-label" for="history-sort">Sort</label>
+                <select class="history-control" id="history-sort">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="highest">Highest amount</option>
+                  <option value="lowest">Lowest amount</option>
+                </select>
+                <button class="history-clear-filters" id="history-clear-filters" type="button">Clear filters</button>
+              </div>
+
+              <div class="history-custom-range" id="history-custom-range" hidden>
+                <label for="history-start-date">From</label>
+                <input class="history-control" id="history-start-date" type="date">
+                <label for="history-end-date">To</label>
+                <input class="history-control" id="history-end-date" type="date">
+              </div>
+              <p class="history-date-error" id="history-date-error" role="alert" hidden>Start date must be on or before the end date.</p>
+              <p class="history-filter-summary" id="history-filter-summary" aria-live="polite"></p>
+
+              <div class="history-empty-state" id="history-empty-state" hidden>
+                <span class="placeholder-icon"><svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg></span>
+                <h3 id="history-empty-title">Your savings journey starts here.</h3>
+                <p id="history-empty-description">Every journey starts with ₹1. Your savings story is waiting to begin.</p>
+                <button class="dialog-button dialog-button-primary history-start-button" id="history-start-saving" type="button" data-view="save">Start saving</button>
+                <button class="history-clear-empty" id="history-clear-empty" type="button" hidden>Clear filters</button>
+              </div>
+              <div class="history-transactions" id="history-transactions" aria-live="polite"></div>
+            </section>
+          </section>
+
+          <section class="view-section save-section" id="save-section" data-section="save"
+            aria-labelledby="save-screen-title" hidden>
+            <div class="save-screen-heading">
+              <button class="save-back-button" id="save-back-home" type="button" aria-label="Back to Home">
+                <svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg>
+                <span>Home</span>
+              </button>
+              <div><p class="eyebrow">YOUR CHALLENGE</p><h1 id="save-screen-title" tabindex="-1">Choose an amount to save</h1><p class="save-screen-total">Saved this year <strong id="save-total-saved">₹0</strong></p></div>
+            </div>
+            <div id="save-challenge-slot"></div>
+          </section>
+
+          <section class="view-section analytics-section" id="analytics-section" data-section="analytics" aria-labelledby="analytics-title" hidden>
+            <div class="analytics-heading-row">
+              <div>
+                <p class="eyebrow">THE BIG PICTURE</p>
+                <h1 id="analytics-title">Savings analytics</h1>
+                <p class="welcome-copy">Small efforts. Measurable progress.</p>
+              </div>
+              <div class="year-pill">
+                <span class="year-pill-dot" aria-hidden="true"></span>
+                <span><strong id="analytics-year-label">2026</strong> challenge</span>
+              </div>
+            </div>
+
+            <div class="analytics-empty-banner" id="analytics-empty-state" hidden>
+              <span class="placeholder-icon"><svg class="icon" aria-hidden="true"><use href="#icon-analytics"></use></svg></span>
+              <div>
+                <h2>Your savings story is just beginning.</h2>
+                <p>Record your first savings amount to unlock meaningful insights.</p>
+              </div>
+              <button class="analytics-primary-button" type="button" data-view="save">Start saving</button>
+            </div>
+
+            <section class="analytics-kpi-grid" aria-label="Annual savings overview">
+              <article class="card analytics-kpi-card analytics-kpi-primary">
+                <p class="analytics-kpi-label">Total saved</p>
+                <p class="analytics-kpi-value" id="analytics-total-saved">₹0</p>
+                <span class="analytics-kpi-note">All confirmed amounts for this challenge</span>
+              </article>
+              <article class="card analytics-kpi-card">
+                <p class="analytics-kpi-label">Annual target</p>
+                <p class="analytics-kpi-value" id="analytics-annual-target">₹66,795</p>
+                <span class="analytics-kpi-note" id="analytics-goal-days">Across 365 unique amounts</span>
+              </article>
+              <article class="card analytics-kpi-card">
+                <p class="analytics-kpi-label">Remaining to goal</p>
+                <p class="analytics-kpi-value" id="analytics-remaining">₹66,795</p>
+                <span class="analytics-kpi-note">Never shown below ₹0</span>
+              </article>
+              <article class="card analytics-kpi-card">
+                <p class="analytics-kpi-label">Goal complete</p>
+                <p class="analytics-kpi-value" id="analytics-completion">0%</p>
+                <span class="analytics-kpi-note" id="analytics-completed-amounts">0 amounts completed</span>
+              </article>
+              <article class="card analytics-kpi-card">
+                <p class="analytics-kpi-label">Average per transaction</p>
+                <p class="analytics-kpi-value" id="analytics-average-transaction">₹0</p>
+                <span class="analytics-kpi-note" id="analytics-transaction-count">0 transactions</span>
+              </article>
+              <article class="card analytics-kpi-card">
+                <p class="analytics-kpi-label">Average per calendar day</p>
+                <p class="analytics-kpi-value" id="analytics-average-calendar-day">₹0</p>
+                <span class="analytics-kpi-note">Challenge savings ÷ days in year</span>
+              </article>
+              <article class="card analytics-kpi-card">
+                <p class="analytics-kpi-label">Average per active day</p>
+                <p class="analytics-kpi-value" id="analytics-average-active-day">₹0</p>
+                <span class="analytics-kpi-note" id="analytics-active-days">0 unique saving days</span>
+              </article>
+              <article class="card analytics-kpi-card">
+                <p class="analytics-kpi-label">Highest saved amount</p>
+                <p class="analytics-kpi-value" id="analytics-highest-amount">₹0</p>
+                <span class="analytics-kpi-note">One completed challenge amount</span>
+              </article>
+              <article class="card analytics-kpi-card">
+                <p class="analytics-kpi-label">Best saving month</p>
+                <p class="analytics-kpi-value analytics-kpi-value-small" id="analytics-best-month">Not yet available</p>
+                <span class="analytics-kpi-note" id="analytics-best-month-total">No monthly activity yet</span>
+              </article>
+              <article class="card analytics-kpi-card">
+                <p class="analytics-kpi-label">Required per challenge day</p>
+                <p class="analytics-kpi-value" id="analytics-required-daily">₹183</p>
+                <span class="analytics-kpi-note">Annual target ÷ calendar days</span>
+              </article>
+            </section>
+
+            <p class="analytics-out-of-year" id="analytics-out-of-year" hidden></p>
+
+            <section class="analytics-chart-grid" aria-label="Savings charts">
+              <article class="card analytics-panel analytics-panel-wide">
+                <div class="analytics-panel-heading">
+                  <div>
+                    <p class="eyebrow">MONTH BY MONTH</p>
+                    <h2>Monthly savings</h2>
+                    <p class="analytics-panel-description">Transactions are grouped by their actual savings date.</p>
+                  </div>
+                  <span class="analytics-panel-badge" id="analytics-best-month-badge">12 months</span>
+                </div>
+                <div class="analytics-chart-wrap analytics-monthly-chart-wrap">
+                  <canvas id="analytics-monthly-chart" role="img" aria-label="Monthly savings bar chart" aria-describedby="analytics-monthly-description"></canvas>
+                  <p class="visually-hidden" id="analytics-monthly-description">Monthly savings for the selected calendar year. Use the monthly performance table for exact totals.</p>
+                  <p class="analytics-chart-empty" id="analytics-monthly-empty" hidden>Your savings by month will appear here.</p>
+                </div>
+                <p class="analytics-chart-note" id="analytics-monthly-note"></p>
+              </article>
+
+              <article class="card analytics-panel">
+                <div class="analytics-panel-heading">
+                  <div>
+                    <p class="eyebrow">YOUR SAVINGS PACE</p>
+                    <h2>Cumulative progress</h2>
+                  </div>
+                </div>
+                <div class="analytics-chart-switch" role="group" aria-label="Cumulative chart interval">
+                  <button type="button" data-cumulative-view="daily" aria-pressed="false">Daily</button>
+                  <button type="button" data-cumulative-view="weekly" aria-pressed="true">Weekly</button>
+                  <button type="button" data-cumulative-view="monthly" aria-pressed="false">Monthly</button>
+                </div>
+                <div class="analytics-chart-wrap analytics-line-chart-wrap">
+                  <canvas id="analytics-cumulative-chart" role="img" aria-label="Cumulative actual and expected savings line chart" aria-describedby="analytics-cumulative-description"></canvas>
+                  <p class="visually-hidden" id="analytics-cumulative-description">Actual savings are based on transactions dated within the selected challenge year. Expected savings show the evenly paced annual target.</p>
+                  <p class="analytics-chart-empty" id="analytics-cumulative-empty" hidden>Cumulative progress will appear after your first in-year savings date.</p>
+                </div>
+                <p class="analytics-chart-note">Actual savings stop at today for the current year. Entries dated outside this calendar year are summarized separately.</p>
+              </article>
+
+              <article class="card analytics-panel">
+                <div class="analytics-panel-heading">
+                  <div>
+                    <p class="eyebrow">ANNUAL GOAL</p>
+                    <h2>Goal completion</h2>
+                  </div>
+                </div>
+                <div class="analytics-chart-wrap analytics-doughnut-chart-wrap">
+                  <canvas id="analytics-goal-chart" role="img" aria-label="Savings goal completion doughnut chart" aria-describedby="analytics-goal-description"></canvas>
+                  <p class="visually-hidden" id="analytics-goal-description">The chart compares total savings with the amount remaining to the annual goal.</p>
+                </div>
+                <div class="analytics-goal-legend">
+                  <span><i class="analytics-legend-swatch analytics-legend-saved"></i> Saved <strong id="analytics-goal-saved-legend">₹0</strong></span>
+                  <span><i class="analytics-legend-swatch analytics-legend-remaining"></i> Remaining <strong id="analytics-goal-remaining-legend">₹66,795</strong></span>
+                </div>
+              </article>
+            </section>
+
+            <section class="card analytics-panel analytics-heatmap-panel" aria-labelledby="analytics-heatmap-title">
+              <div class="analytics-panel-heading">
+                <div>
+                  <p class="eyebrow">A YEAR OF LITTLE WINS</p>
+                  <h2 id="analytics-heatmap-title">Daily savings activity</h2>
+                  <p class="analytics-panel-description">Each square is a calendar date, not a challenge amount.</p>
+                </div>
+                <span class="analytics-panel-badge" id="analytics-heatmap-total">0 active days</span>
+              </div>
+              <div class="analytics-heatmap-scroll" tabindex="0" aria-label="Scrollable calendar heatmap">
+                <div class="analytics-heatmap-inner">
+                  <div class="analytics-heatmap-months" id="analytics-heatmap-months" aria-hidden="true"></div>
+                  <div class="analytics-heatmap-body">
+                    <div class="analytics-heatmap-weekdays" aria-hidden="true">
+                      <span>Sun</span><span></span><span>Tue</span><span></span><span>Thu</span><span></span><span>Sat</span>
+                    </div>
+                    <div class="analytics-heatmap-grid" id="analytics-heatmap-grid" role="grid" aria-label="Daily savings calendar"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="analytics-heatmap-tooltip" id="analytics-heatmap-tooltip" aria-live="polite">Select a date to see its savings.</p>
+              <div class="analytics-heatmap-legend" aria-label="Daily savings color scale">
+                <span class="analytics-heatmap-legend-item"><i class="heatmap-level-0"></i><span>₹0</span></span>
+                <span class="analytics-heatmap-legend-item"><i class="heatmap-level-1"></i><span>₹1–₹100</span></span>
+                <span class="analytics-heatmap-legend-item"><i class="heatmap-level-2"></i><span>₹101–₹200</span></span>
+                <span class="analytics-heatmap-legend-item"><i class="heatmap-level-3"></i><span>₹201–₹300</span></span>
+                <span class="analytics-heatmap-legend-item"><i class="heatmap-level-4"></i><span>₹301–₹500</span></span>
+                <span class="analytics-heatmap-legend-item"><i class="heatmap-level-5"></i><span>₹501+</span></span>
+                <span class="analytics-future-legend"><i></i> Future date</span>
+              </div>
+            </section>
+
+            <section class="card analytics-panel analytics-monthly-performance" aria-labelledby="analytics-monthly-performance-title">
+              <div class="analytics-panel-heading">
+                <div>
+                  <p class="eyebrow">MONTHLY BREAKDOWN</p>
+                  <h2 id="analytics-monthly-performance-title">Monthly performance</h2>
+                  <p class="analytics-panel-description" id="analytics-monthly-growth-note">Month-over-month growth compares each month with the previous month.</p>
+                </div>
+              </div>
+              <div class="analytics-table-scroll">
+                <table class="analytics-table">
+                  <thead>
+                    <tr><th scope="col">Month</th><th scope="col">Saved</th><th scope="col">Transactions</th><th scope="col">Active days</th><th scope="col">Avg / active day</th><th scope="col">Goal share</th><th scope="col">Monthly change</th></tr>
+                  </thead>
+                  <tbody id="analytics-monthly-rows"></tbody>
+                </table>
+              </div>
+              <p class="analytics-monthly-empty" id="analytics-monthly-table-empty" hidden>No monthly savings activity yet. Record a savings amount to start your breakdown.</p>
+            </section>
+
+            <section class="analytics-secondary-grid">
+              <article class="card analytics-panel analytics-comparison-panel">
+                <div class="analytics-panel-heading">
+                  <div>
+                    <p class="eyebrow">ACROSS YOUR CHALLENGES</p>
+                    <h2>Yearly comparison</h2>
+                    <p class="analytics-panel-description">Compare up to three saved challenge years. This is a progress snapshot, not a ranking.</p>
+                  </div>
+                </div>
+                <div class="analytics-year-options" id="analytics-year-options" role="group" aria-label="Choose challenge years to compare"></div>
+                <div class="analytics-comparison-list" id="analytics-comparison-list"></div>
+                <p class="analytics-section-empty" id="analytics-comparison-empty" hidden></p>
+              </article>
+
+              <article class="card analytics-panel analytics-forecast-panel">
+                <div class="analytics-panel-heading">
+                  <div>
+                    <p class="eyebrow">A GENTLE ESTIMATE</p>
+                    <h2>Savings forecast</h2>
+                    <p class="analytics-panel-description">An estimate from your in-calendar-year savings pace, not a guarantee.</p>
+                  </div>
+                </div>
+                <div class="analytics-forecast-grid" id="analytics-forecast-grid">
+                  <div><span>Elapsed days</span><strong id="analytics-forecast-elapsed">0</strong></div>
+                  <div><span>Days remaining</span><strong id="analytics-forecast-remaining-days">0</strong></div>
+                  <div><span>Average per elapsed day</span><strong id="analytics-forecast-average">—</strong></div>
+                  <div><span>Required per remaining day</span><strong id="analytics-forecast-required">—</strong></div>
+                  <div><span>Projected year-end savings</span><strong id="analytics-forecast-projected">—</strong></div>
+                  <div><span>Estimated shortfall</span><strong id="analytics-forecast-shortfall">—</strong></div>
+                </div>
+                <p class="analytics-forecast-message" id="analytics-forecast-message" aria-live="polite"></p>
+              </article>
+            </section>
+
+            <section class="card analytics-panel analytics-insights-panel" aria-labelledby="analytics-insights-title">
+              <div class="analytics-panel-heading">
+                <div>
+                  <p class="eyebrow">PERSONALIZED TO YOUR PROGRESS</p>
+                  <h2 id="analytics-insights-title">Savings insights</h2>
+                </div>
+              </div>
+              <ul class="analytics-insights-list" id="analytics-insights-list"></ul>
+              <p class="analytics-section-empty" id="analytics-insights-empty" hidden>Record your first savings amount to unlock meaningful insights.</p>
+            </section>
+          </section>
+
+          <section class="view-section smart-savings-section" id="smart-savings-section" data-section="smart-savings" aria-labelledby="smart-savings-title" hidden>
+            <div class="smart-heading-row">
+              <div>
+                <p class="eyebrow">A THOUGHTFUL WAY TO PLAN</p>
+                <h1 id="smart-savings-title">Smart Savings</h1>
+                <p class="welcome-copy">Explore a few combinations that fit the amount you choose.</p>
+              </div>
+              <div class="year-pill">
+                <span class="year-pill-dot" aria-hidden="true"></span>
+                <span><strong id="smart-year-label">2026</strong> challenge</span>
+              </div>
+            </div>
+
+            <section class="card smart-intro-card" aria-label="About recommendations">
+              <span class="smart-intro-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg></span>
+              <div>
+                <h2>Offline, on your device</h2>
+                <p>Recommendations use your unsaved challenge amounts and the budget you enter. They are planning suggestions only—not financial advice, a promise of results, or a money transfer.</p>
+              </div>
+            </section>
+
+            <div class="smart-planner-grid">
+              <section class="card smart-controls-card" aria-labelledby="smart-budget-title">
+                <div class="smart-section-heading">
+                  <p class="eyebrow">START WITH WHAT FEELS COMFORTABLE</p>
+                  <h2 id="smart-budget-title">Set a savings budget</h2>
+                  <p>Enter only an amount you are comfortable setting aside.</p>
+                </div>
+
+                <label class="smart-field-label" for="smart-budget-input">Available budget</label>
+                <div class="smart-budget-input-wrap">
+                  <span aria-hidden="true">₹</span>
+                  <input id="smart-budget-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="16" autocomplete="off" placeholder="For example, 1000" aria-describedby="smart-budget-help smart-budget-error">
+                </div>
+                <p class="smart-field-help" id="smart-budget-help">Use whole rupees. You can change this amount at any time.</p>
+                <p class="smart-field-error" id="smart-budget-error" role="alert" hidden></p>
+
+                <div class="smart-budget-presets" role="group" aria-label="Budget examples">
+                  <button type="button" data-budget-preset="500">₹500</button>
+                  <button type="button" data-budget-preset="1000">₹1,000</button>
+                  <button type="button" data-budget-preset="2500">₹2,500</button>
+                </div>
+
+                <label class="smart-field-label smart-strategy-label" for="smart-strategy">Recommendation style</label>
+                <select class="smart-strategy-select" id="smart-strategy" aria-describedby="smart-strategy-help">
+                  <option value="best-match">Best budget match</option>
+                  <option value="larger-amounts">Larger amounts first</option>
+                  <option value="complete-more-days">Complete more amounts</option>
+                </select>
+                <p class="smart-field-help" id="smart-strategy-help">Each style uses the same budget, but may choose a different mix of amounts.</p>
+              </section>
+
+              <aside class="card smart-year-summary" aria-labelledby="smart-year-summary-title">
+                <div class="smart-summary-heading">
+                  <span class="smart-summary-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg></span>
+                  <div>
+                    <p class="eyebrow">YOUR CHALLENGE</p>
+                    <h2 id="smart-year-summary-title"><span id="smart-summary-year">2026</span> snapshot</h2>
+                  </div>
+                </div>
+                <dl class="smart-summary-list">
+                  <div><dt>Unsaved amounts</dt><dd id="smart-pending-count">365</dd></div>
+                  <div><dt>Available challenge value</dt><dd id="smart-pending-value">₹66,795</dd></div>
+                  <div><dt>Already saved</dt><dd id="smart-saved-value">₹0</dd></div>
+                </dl>
+                <p class="smart-summary-note" id="smart-storage-note">Your saved records stay on this device.</p>
+              </aside>
+            </div>
+
+            <section class="smart-insights-section" aria-labelledby="smart-insights-title">
+              <div class="smart-section-heading">
+                <p class="eyebrow">A LITTLE CONTEXT</p>
+                <h2 id="smart-insights-title">Challenge insights</h2>
+                <p>These details follow the selected challenge calendar, not the dates you saved money.</p>
+              </div>
+              <div class="smart-insights-grid" id="smart-insights-list"></div>
+            </section>
+
+            <section class="smart-recommendations-section" aria-labelledby="smart-recommendations-title">
+              <div class="smart-section-heading">
+                <p class="eyebrow">YOUR BUDGET, YOUR CHOICE</p>
+                <h2 id="smart-recommendations-title">Suggested combinations</h2>
+                <p id="smart-recommendations-description" aria-live="polite">Choose any option to review the amounts before adding records.</p>
+              </div>
+              <div class="smart-recommendations-grid" id="smart-recommendations-grid"></div>
+              <div class="smart-empty-state" id="smart-empty-state" role="status" aria-live="polite" hidden>
+                <span class="smart-empty-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg></span>
+                <h3 id="smart-empty-title">Enter a budget to begin</h3>
+                <p id="smart-empty-description">Your suggestions will be calculated on this device from the amounts still available in this challenge.</p>
+              </div>
+            </section>
+          </section>
+
+          <section class="view-section placeholder-section" id="more-section" data-section="more" aria-labelledby="more-title" hidden>
+            <p class="eyebrow">YOUR SPACE</p>
+            <h1 id="more-title">More</h1>
+            <p class="welcome-copy">A few helpful things for your savings journey.</p>
+            <article class="card smart-more-card">
+              <span class="placeholder-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg></span>
+              <div>
+                <p class="eyebrow">PLAN AT YOUR PACE</p>
+                <h2>Smart Savings</h2>
+                <p>Explore offline, budget-based combinations for your selected challenge year.</p>
+              </div>
+              <button class="dialog-button dialog-button-primary" type="button" data-view="smart-savings">Explore suggestions</button>
+            </article>
+            <article class="card smart-more-card achievement-more-card">
+              <span class="placeholder-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trophy"></use></svg></span>
+              <div>
+                <p class="eyebrow">CELEBRATE YOUR PROGRESS</p>
+                <h2>Achievements &amp; streaks</h2>
+                <p>See your savings levels, date-based streaks, monthly milestones, and unlocked rewards.</p>
+              </div>
+              <button class="dialog-button dialog-button-primary" type="button" data-view="achievements">View achievements</button>
+            </article>
+            <article class="card smart-more-card">
+              <span class="placeholder-icon"><svg class="icon" aria-hidden="true"><use href="#icon-more"></use></svg></span>
+              <div>
+                <p class="eyebrow">MAKE SAVE365 YOURS</p>
+                <h2>Settings</h2>
+                <p>Personalize your profile, reminders, appearance, and local backups.</p>
+              </div>
+              <button class="dialog-button dialog-button-primary" type="button" data-view="settings">Open Settings</button>
+            </article>
+          </section>
+
+          <section class="view-section settings-section" id="settings-section" data-section="settings"
+            aria-labelledby="settings-title" hidden>
+            <div class="settings-heading">
+              <div><p class="eyebrow">YOUR SAVE365</p><h1 id="settings-title" tabindex="-1">Settings</h1>
+                <p class="welcome-copy">Personalize your experience. Your data stays on this device.</p></div>
+            </div>
+            <section class="card settings-card" aria-labelledby="profile-settings-title">
+              <div class="settings-card-heading"><span class="settings-icon">P</span><div><h2 id="profile-settings-title">Personal profile</h2><p>Your name appears in your greeting and profile avatar.</p></div></div>
+              <form id="profile-form" class="settings-form">
+                <label class="settings-field" for="profile-name-input">Your name
+                  <input id="profile-name-input" type="text" maxlength="80" autocomplete="name" placeholder="Enter your name">
+                </label>
+                <button class="dialog-button dialog-button-primary" type="submit">Save name</button>
+                <p class="settings-feedback" id="profile-feedback" role="status" aria-live="polite"></p>
+              </form>
+              <button class="dialog-button dialog-button-secondary" id="replay-app-tour" type="button">Replay app tour</button>
+            </section>
+            <section class="card settings-card" aria-labelledby="appearance-settings-title">
+              <div class="settings-card-heading"><span class="settings-icon">A</span><div><h2 id="appearance-settings-title">Appearance</h2><p>Changes apply immediately and are saved on this device.</p></div></div>
+              <div class="settings-control-grid">
+                <label class="settings-field" for="settings-theme">Theme
+                  <select id="settings-theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select>
+                </label>
+                <label class="settings-field" for="settings-grid-view">Default savings grid view
+                  <select id="settings-grid-view"><option value="amount">Amount</option><option value="date">Date</option><option value="monthly">Monthly</option></select>
+                </label>
+              </div>
+              <label class="settings-switch"><span><strong>Decorative animations</strong><small>Turn off motion effects while keeping page changes functional.</small></span><input id="settings-animations" type="checkbox"></label>
+              <label class="settings-switch"><span><strong>Hide financial amounts</strong><small>Mask savings totals and annual goals on the dashboard.</small></span><input id="settings-privacy" type="checkbox"></label>
+              <label class="settings-switch"><span><strong>Haptic feedback</strong><small>Use subtle vibration for confirmed savings on supported Android devices.</small></span><input id="settings-haptics" type="checkbox"></label>
+            </section>
+            <section class="card settings-card" aria-labelledby="settings-reminder-summary-title">
+              <div class="settings-card-heading"><span class="settings-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg></span><div><h2 id="settings-reminder-summary-title">Daily savings reminder</h2><p>Set a reminder and test it. Android supports local notifications while the app is closed.</p></div></div>
+              <button class="dialog-button dialog-button-secondary" id="open-reminder-settings" type="button">Open reminder settings</button>
+            </section>
+            <section class="card settings-card" aria-labelledby="backup-settings-title">
+              <div class="settings-card-heading"><span class="settings-icon"><svg class="icon" aria-hidden="true"><use href="#icon-backup"></use></svg></span><div><h2 id="backup-settings-title">Local backup</h2><p>Export or restore a complete JSON copy, including all years and preferences.</p></div></div>
+              <div class="settings-actions">
+                <button class="dialog-button dialog-button-primary" id="export-backup" type="button">Export backup</button>
+                <button class="dialog-button dialog-button-secondary" id="choose-backup" type="button">Restore backup</button>
+                <input id="backup-file-input" type="file" accept="application/json,.json" hidden>
+              </div>
+              <p class="settings-note">Restoring replaces the current Save365 data. Review the backup summary before confirming.</p>
+            </section>
+            <section class="card settings-card" aria-labelledby="help-settings-title">
+              <div class="settings-card-heading"><span class="settings-icon">?</span><div><h2 id="help-settings-title">Help &amp; FAQ</h2><p>Simple answers about Save365.</p></div></div>
+              <div class="faq-list">
+                <details><summary>What is Save365?</summary><p>Save365 manually tracks a challenge where you save unique amounts once in a selected year. It does not hold or transfer money.</p></details>
+                <details><summary>Do I need to save every day?</summary><p>No. Save whenever it works for you and choose any available amount.</p></details>
+                <details><summary>Can I save multiple amounts on the same day?</summary><p>Yes. Multiple unique amounts can be recorded on the same local date.</p></details>
+                <details><summary>Why are amounts crossed out?</summary><p>A completed amount has already been saved in that challenge year. It remains independent from other years.</p></details>
+                <details><summary>How do leap years work?</summary><p>Leap years contain 366 unique amounts, from ₹1 to ₹366, with a ₹67,161 annual target.</p></details>
+                <details><summary>How does Smart Savings work?</summary><p>It calculates budget-based combinations from pending amounts on this device. Nothing is saved until you review and confirm.</p></details>
+                <details><summary>Where is my data stored?</summary><p>Your data stays in this app's local browser storage and Android WebView storage. Export backups regularly.</p></details>
+                <details><summary>What happens if I uninstall or clear app data?</summary><p>Local records can be removed. Restore data later using a JSON backup exported from Settings.</p></details>
+                <details><summary>How do reminders work?</summary><p>Reminders use the device local time and Android notifications when enabled. OEM battery settings may delay delivery.</p></details>
+              </div>
+            </section>
+            <section class="card settings-card about-card" aria-labelledby="about-settings-title">
+              <div class="settings-card-heading"><span class="settings-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg></span><div><h2 id="about-settings-title">About Save365</h2><p>Small savings. Big dreams.</p></div></div>
+              <dl class="about-details"><div><dt>Version</dt><dd>1.2.0</dd></div><div><dt>Developed by</dt><dd>Kunal Raj</dd></div></dl>
+              <p>A personal savings challenge application that helps users complete 365 or 366 unique savings amounts throughout the year.</p>
+              <p class="settings-note">Save365 tracks savings manually. It does not transfer or hold actual money.</p>
+            </section>
+          </section>
+
+          <section class="view-section achievements-section" id="achievements-section" data-section="achievements"
+            aria-labelledby="achievements-title" hidden>
+            <div class="achievements-page-heading">
+              <div>
+                <p class="eyebrow">YOUR PROGRESS, YOUR PACE</p>
+                <h1 id="achievements-title" tabindex="-1">Achievements</h1>
+                <p class="welcome-copy">Celebrate the habits you are building. No streak or milestone is a financial obligation.</p>
+              </div>
+              <span class="achievement-year-badge"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+                <span><strong id="achievements-year">2026</strong> challenge</span></span>
+            </div>
+
+            <section class="achievement-overview-grid" aria-label="Level and savings streak overview">
+              <article class="card level-card">
+                <div class="achievement-card-heading">
+                  <span class="achievement-feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trophy"></use></svg></span>
+                  <div><p class="eyebrow">SAVINGS LEVEL</p><h2 id="achievements-level-name">Beginner</h2></div>
+                </div>
+                <p class="level-progress-copy" id="achievements-level-copy">Start saving to reach Starter.</p>
+                <div class="achievement-progress-track" id="achievements-level-progress" role="progressbar"
+                  aria-label="Progress to next savings level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <span class="achievement-progress-fill" id="achievements-level-progress-fill"></span>
+                </div>
+                <div class="level-card-footer"><span id="achievements-level-saved">₹0 saved</span><strong id="achievements-level-percent">0%</strong></div>
+                <p class="achievement-footnote">Levels reflect your share of this challenge year's goal; they are not a score or spending target.</p>
+              </article>
+
+              <article class="card streak-overview-card">
+                <div class="achievement-card-heading">
+                  <span class="achievement-feature-icon streak-feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-flame"></use></svg></span>
+                  <div><p class="eyebrow">SAVING RHYTHM</p><h2>Your streaks</h2></div>
+                </div>
+                <div class="streak-metrics">
+                  <div><span id="daily-streak-label">Daily streak</span><strong id="achievements-daily-current">0 days</strong><small id="achievements-daily-context">Save today or yesterday to keep a daily streak active.</small></div>
+                  <div><span>Longest daily streak</span><strong id="achievements-daily-longest">0 days</strong><small id="achievements-daily-next">Your best run so far.</small></div>
+                  <div><span>Weekly consistency</span><strong id="achievements-weekly-current">0 weeks</strong><small id="achievements-weekly-context">One or more savings dates count as an active week.</small></div>
+                  <div><span>Longest weekly run</span><strong id="achievements-weekly-longest">0 weeks</strong><small id="achievements-weekly-next">Your best weekly run so far.</small></div>
+                </div>
+                <p class="achievement-footnote" id="achievements-last-savings-date">No savings dates recorded yet.</p>
+              </article>
+            </section>
+
+            <section class="card weekly-activity-card" aria-labelledby="weekly-activity-title">
+              <div class="achievement-section-heading">
+                <div><p class="eyebrow">MONDAY TO SUNDAY</p><h2 id="weekly-activity-title">This week's activity</h2></div>
+                <span id="weekly-activity-summary">No savings recorded this week</span>
+              </div>
+              <div class="weekly-activity-grid" id="weekly-activity-grid" aria-label="Savings activity for this week"></div>
+              <p class="activity-date-detail" id="weekly-activity-detail" aria-live="polite">Choose a day to see its savings activity.</p>
+              <p class="achievement-footnote" id="weekly-history-note">Activity uses actual savings dates and only this challenge year's records.</p>
+            </section>
+
+            <section class="card monthly-milestones-card" aria-labelledby="monthly-milestones-title">
+              <div class="achievement-section-heading">
+                <div><p class="eyebrow">CHALLENGE CALENDAR</p><h2 id="monthly-milestones-title">Monthly milestones</h2></div>
+                <span id="monthly-milestones-summary">0 of 12 months complete</span>
+              </div>
+              <p class="achievement-section-copy">Each month includes only the challenge amounts assigned to its dates in the selected year. Completion is based on those unique amounts, not the dates you saved them.</p>
+              <div class="monthly-milestone-grid" id="monthly-milestone-grid"></div>
+            </section>
+
+            <section class="card upcoming-milestones-card" aria-labelledby="upcoming-milestones-title">
+              <div class="achievement-section-heading">
+                <div><p class="eyebrow">GENTLE NEXT STEPS</p><h2 id="upcoming-milestones-title">Coming into view</h2></div>
+              </div>
+              <p class="achievement-section-copy">These are optional milestones you are closest to. Save only when it feels right for your budget.</p>
+              <div class="upcoming-milestones-grid" id="upcoming-milestones-grid"></div>
+            </section>
+
+            <section class="card recent-achievements-card" aria-labelledby="recent-achievements-title">
+              <div class="achievement-section-heading">
+                <div><p class="eyebrow">MILESTONES YOU HAVE REACHED</p><h2 id="recent-achievements-title">Recently unlocked</h2></div>
+              </div>
+              <div class="recent-achievement-list" id="recent-achievement-list"></div>
+              <p class="recent-achievement-empty" id="recent-achievement-empty" hidden>New achievements will appear here as you reach them.</p>
+            </section>
+
+            <section class="card achievement-list-section" aria-labelledby="achievement-list-title">
+              <div class="achievement-section-heading achievement-list-heading">
+                <div><p class="eyebrow">EVERY STEP COUNTS</p><h2 id="achievement-list-title">Your achievements</h2></div>
+                <span class="achievement-total-badge" id="achievement-unlocked-summary">0 unlocked</span>
+              </div>
+              <div class="achievement-filter-row">
+                <div class="achievement-filters" role="group" aria-label="Filter achievements">
+                  <button class="achievement-filter is-selected" type="button" data-achievement-filter="all" aria-pressed="true">All <span data-achievement-filter-count="all">0</span></button>
+                  <button class="achievement-filter" type="button" data-achievement-filter="unlocked" aria-pressed="false">Unlocked <span data-achievement-filter-count="unlocked">0</span></button>
+                  <button class="achievement-filter" type="button" data-achievement-filter="locked" aria-pressed="false">Locked <span data-achievement-filter-count="locked">0</span></button>
+                </div>
+                <label class="achievement-sort-control">Sort
+                  <select id="achievement-sort">
+                    <option value="recent">Recently unlocked</option>
+                    <option value="closest">Closest to completion</option>
+                    <option value="category">By category</option>
+                  </select>
+                </label>
+              </div>
+              <div class="achievement-category-filters" role="group" aria-label="Filter achievement category">
+                <button class="achievement-category-filter is-selected" type="button" data-achievement-category="all" aria-pressed="true">Every category</button>
+                <button class="achievement-category-filter" type="button" data-achievement-category="savings" aria-pressed="false">Savings</button>
+                <button class="achievement-category-filter" type="button" data-achievement-category="annual-goal" aria-pressed="false">Annual goal</button>
+                <button class="achievement-category-filter" type="button" data-achievement-category="consistency" aria-pressed="false">Consistency</button>
+                <button class="achievement-category-filter" type="button" data-achievement-category="challenge" aria-pressed="false">Challenge</button>
+                <button class="achievement-category-filter" type="button" data-achievement-category="smart-savings" aria-pressed="false">Smart Savings</button>
+              </div>
+              <div class="achievement-card-grid" id="achievement-card-grid"></div>
+              <div class="achievement-empty-state" id="achievement-empty-state" role="status" hidden>
+                <span class="achievement-feature-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg></span>
+                <h3 id="achievement-empty-title">Your first achievement is close</h3>
+                <p id="achievement-empty-copy">Your first small step could unlock a milestone. Try another filter.</p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-link is-active" type="button" data-view="home" aria-current="page">
+        <svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg><span>Home</span>
+      </button>
+      <button class="nav-link save-nav-link" type="button" data-view="save">
+        <svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><span>Save</span>
+      </button>
+      <button class="nav-link" type="button" data-view="history">
+        <svg class="icon" aria-hidden="true"><use href="#icon-history"></use></svg><span>History</span>
+      </button>
+      <button class="nav-link" type="button" data-view="analytics">
+        <svg class="icon" aria-hidden="true"><use href="#icon-analytics"></use></svg><span>Analytics</span>
+      </button>
+      <button class="nav-link" type="button" data-view="more">
+        <svg class="icon" aria-hidden="true"><use href="#icon-more"></use></svg><span>More</span>
+      </button>
+    </nav>
+    <dialog class="app-dialog smart-batch-dialog" id="batch-confirm-dialog" aria-labelledby="batch-confirm-title" aria-describedby="batch-confirm-summary">
+      <div class="dialog-card smart-batch-dialog-card">
+        <span class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg></span>
+        <p class="dialog-eyebrow">REVIEW BEFORE RECORDING</p>
+        <h2 id="batch-confirm-title">Confirm batch savings</h2>
+        <p class="dialog-amount" id="batch-confirm-total">₹0</p>
+        <p class="dialog-description" id="batch-confirm-summary"></p>
+        <p class="dialog-challenge-year" id="batch-confirm-year"></p>
+        <p class="dialog-date" id="batch-confirm-date"></p>
+        <div class="smart-batch-amounts-wrap">
+          <p>Amounts to record</p>
+          <ul class="smart-batch-amounts" id="batch-confirm-amounts"></ul>
+        </div>
+        <label class="note-field" for="batch-savings-note">
+          <span>Optional note for this batch</span>
+          <textarea id="batch-savings-note" maxlength="200" rows="3" placeholder="Add a little context (optional)"></textarea>
+        </label>
+        <p class="dialog-footnote">This records personal savings entries only. Save only amounts you have actually set aside; no money is moved.</p>
+        <div class="dialog-actions">
+          <button class="dialog-button dialog-button-secondary" id="cancel-batch-save" type="button" data-initial-focus>Cancel</button>
+          <button class="dialog-button dialog-button-primary" id="confirm-batch-save" type="button">Confirm Savings</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="app-dialog" id="save-dialog" aria-labelledby="save-dialog-title">
+      <div class="dialog-card">
+        <span class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg></span>
+        <p class="dialog-eyebrow">A MOMENT FOR YOUR FUTURE</p>
+        <h2 id="save-dialog-title">Confirm your savings</h2>
+        <p class="dialog-amount" id="confirm-amount">₹0</p>
+        <div class="confirmation-totals">
+          <span>Current total <strong id="confirm-current-total">₹0</strong></span>
+          <span>New total <strong id="confirm-new-total">₹0</strong></span>
+        </div>
+        <p class="dialog-challenge-date" id="confirm-challenge-date"></p>
+        <p class="dialog-date" id="confirm-date"></p>
+        <p class="dialog-challenge-year" id="confirm-challenge-year"></p>
+        <p class="dialog-date-guidance" id="confirm-date-guidance">You can complete any challenge amount on any day.</p>
+        <p class="dialog-description">Have you put this amount aside for your savings challenge?</p>
+        <p class="challenge-year-notice" id="confirm-year-notice" hidden></p>
+        <label class="note-field" for="savings-note">
+          <span>Optional note</span>
+          <textarea id="savings-note" maxlength="200" rows="3" placeholder="Add a little context (optional)"></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button class="dialog-button dialog-button-secondary" id="cancel-save" type="button" data-initial-focus>Cancel</button>
+          <button class="dialog-button dialog-button-primary" id="confirm-save" type="button">Confirm Savings</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog" id="transaction-dialog" aria-labelledby="transaction-dialog-title">
+      <div class="dialog-card">
+        <span class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg></span>
+        <p class="dialog-eyebrow">SAVINGS RECORD</p>
+        <h2 id="transaction-dialog-title">Savings details</h2>
+        <p class="dialog-amount" id="details-amount">₹0</p>
+        <dl class="transaction-details">
+          <div><dt>Savings date</dt><dd id="details-date"></dd></div>
+          <div><dt>Challenge year</dt><dd id="details-year"></dd></div>
+          <div><dt>Challenge day</dt><dd id="details-challenge-day"></dd></div>
+          <div><dt>Challenge date</dt><dd id="details-challenge-date"></dd></div>
+          <div id="details-note-row" hidden><dt>Note</dt><dd id="details-note"></dd></div>
+          <div><dt>Created</dt><dd id="details-created-at"></dd></div>
+          <div><dt>Transaction ID</dt><dd id="details-id"></dd></div>
+          <div><dt>Status</dt><dd><span class="status-badge"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Completed</span></dd></div>
+        </dl>
+        <p class="dialog-footnote">This is a personal savings record, not a money transfer.</p>
+        <div class="dialog-actions transaction-dialog-actions">
+          <button class="dialog-button dialog-button-secondary" id="close-details" type="button" data-initial-focus>Close</button>
+          <button class="dialog-button dialog-button-secondary" id="edit-transaction-note" type="button">Edit note</button>
+          <button class="dialog-button dialog-button-danger" id="start-remove" type="button">Remove Savings</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog" id="note-edit-dialog" aria-labelledby="note-edit-title">
+      <div class="dialog-card">
+        <span class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg></span>
+        <p class="dialog-eyebrow">PERSONALIZE YOUR RECORD</p>
+        <h2 id="note-edit-title">Edit savings note</h2>
+        <p class="dialog-date" id="note-edit-amount"></p>
+        <label class="note-field" for="transaction-note-input">
+          <span>Note <span class="note-character-count" id="note-character-count">0/200</span></span>
+          <textarea id="transaction-note-input" maxlength="200" rows="4" placeholder="For example: weekly savings"></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button class="dialog-button dialog-button-secondary" id="cancel-note-edit" type="button" data-initial-focus>Cancel</button>
+          <button class="dialog-button dialog-button-primary" id="save-note-edit" type="button">Save Changes</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog" id="remove-dialog" aria-labelledby="remove-dialog-title">
+      <div class="dialog-card">
+        <span class="dialog-icon dialog-icon-warning"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg></span>
+        <p class="dialog-eyebrow">REVIEW THIS CHANGE</p>
+        <h2 id="remove-dialog-title">Remove this saving?</h2>
+        <p class="dialog-amount dialog-amount-small" id="remove-amount">₹0</p>
+        <p class="dialog-date" id="remove-date"></p>
+        <p class="dialog-challenge-year" id="remove-year"></p>
+        <p class="dialog-description">This makes the amount available again in the challenge. Removing the record does not withdraw, transfer, or otherwise move actual money.</p>
+        <div class="dialog-actions">
+          <button class="dialog-button dialog-button-secondary" id="cancel-remove" type="button" data-initial-focus>Keep Savings</button>
+          <button class="dialog-button dialog-button-danger" id="confirm-remove" type="button">Remove Savings</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog achievement-details-dialog" id="achievement-details-dialog"
+      aria-labelledby="achievement-details-title" aria-describedby="achievement-details-description">
+      <div class="dialog-card achievement-details-card">
+        <span class="achievement-detail-icon" id="achievement-details-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trophy"></use></svg></span>
+        <p class="dialog-eyebrow" id="achievement-details-category">ACHIEVEMENT</p>
+        <h2 id="achievement-details-title">Achievement details</h2>
+        <p class="achievement-detail-status" id="achievement-details-status"></p>
+        <p class="dialog-description" id="achievement-details-description"></p>
+        <div class="achievement-detail-progress">
+          <div class="achievement-detail-progress-heading"><span>Progress</span><strong id="achievement-details-progress-label"></strong></div>
+          <div class="achievement-progress-track"><span class="achievement-progress-fill" id="achievement-details-progress-fill"></span></div>
+        </div>
+        <dl class="transaction-details achievement-detail-metadata">
+          <div><dt>Requirement</dt><dd id="achievement-details-requirement"></dd></div>
+          <div id="achievement-details-unlocked-row" hidden><dt>First observed</dt><dd id="achievement-details-unlocked-date"></dd></div>
+          <div id="achievement-details-previous-row" hidden><dt>Past unlock</dt><dd id="achievement-details-previous-date"></dd></div>
+        </dl>
+        <p class="dialog-footnote" id="achievement-details-footnote">Achievements celebrate progress only; they never require a specific savings decision.</p>
+        <div class="dialog-actions">
+          <button class="dialog-button dialog-button-primary" id="close-achievement-details" type="button" data-initial-focus>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <aside class="gamification-celebration" id="gamification-celebration" role="dialog" aria-modal="false"
+      aria-live="polite" aria-labelledby="gamification-celebration-title"
+      aria-describedby="gamification-celebration-copy" hidden>
+      <div class="celebration-heading">
+        <span class="celebration-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg></span>
+        <div><p class="eyebrow" id="gamification-celebration-eyebrow">A MOMENT TO CELEBRATE</p><h2 id="gamification-celebration-title">Nice progress</h2></div>
+        <button class="celebration-close" id="close-gamification-celebration" type="button"
+          aria-label="Close celebration" title="Close celebration"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </div>
+      <p class="celebration-copy" id="gamification-celebration-copy"></p>
+      <ul class="celebration-achievement-list" id="celebration-achievement-list" hidden></ul>
+      <p class="celebration-level-copy" id="celebration-level-copy" hidden></p>
+      <section class="challenge-complete-summary" id="challenge-complete-summary" aria-label="Challenge completion summary" hidden>
+        <p id="completion-year"></p>
+        <div class="completion-metrics">
+          <span><strong id="completion-amounts"></strong><small>amounts</small></span>
+          <span><strong id="completion-total"></strong><small>saved</small></span>
+          <span><strong id="completion-active-days"></strong><small>active days</small></span>
+          <span><strong id="completion-daily-streak"></strong><small>longest daily streak</small></span>
+          <span><strong id="completion-weekly-streak"></strong><small>longest weekly streak</small></span>
+          <span><strong id="completion-percent"></strong><small>annual goal progress</small></span>
+          <span><strong id="completion-level"></strong><small>level</small></span>
+        </div>
+        <p class="completion-date-copy" id="completion-date-copy"></p>
+        <p class="achievement-footnote">This records challenge progress only; it does not transfer money.</p>
+      </section>
+      <div class="celebration-actions" id="celebration-actions" hidden>
+        <button class="dialog-button dialog-button-secondary" id="celebration-view-analytics" type="button" data-view="analytics">View Analytics</button>
+        <button class="dialog-button dialog-button-primary" id="celebration-view-achievements" type="button" data-view="achievements">View Achievements</button>
+      </div>
+    </aside>
+
+    <dialog class="app-dialog onboarding-dialog" id="welcome-dialog" aria-labelledby="welcome-title">
+      <div class="dialog-card onboarding-card">
+        <header class="onboarding-header">
+          <span class="onboarding-brand"><img src="assets/icons/save365-mark.svg" alt="" width="34" height="34"><strong>Save365</strong></span>
+          <button class="onboarding-skip" id="skip-welcome" type="button">Skip tour</button>
+        </header>
+        <div class="onboarding-progress" aria-label="Tour progress">
+          <div class="onboarding-progress-track"><span id="onboarding-progress-fill"></span></div>
+          <p><span id="onboarding-step-number">1</span> of 8</p>
+        </div>
+        <div class="onboarding-scenes" id="onboarding-scenes">
+          <section class="onboarding-scene is-current" data-onboarding-step="0" aria-labelledby="onboarding-problem-title">
+            <div class="onboarding-art" data-mood="worried">
+              <img src="assets/images/onboarding-characters.svg" alt="" draggable="false">
+              <span class="onboarding-speech-bubble">“Where did my salary go?”</span>
+              <span class="onboarding-coin onboarding-coin-one" aria-hidden="true">₹</span>
+              <span class="onboarding-coin onboarding-coin-two" aria-hidden="true">₹</span>
+            </div>
+            <p class="dialog-eyebrow">A COMMON MONEY MOMENT</p>
+            <h2 id="onboarding-problem-title">Saving can feel hard.</h2>
+            <p class="dialog-description onboarding-scene-copy" id="onboarding-copy-0">Salary arrives, everyday costs add up, and saving consistently slips off the list.</p>
+          </section>
+          <section class="onboarding-scene" data-onboarding-step="1" aria-labelledby="onboarding-solution-title" hidden>
+            <div class="onboarding-art" data-mood="friendly">
+              <img src="assets/images/onboarding-characters.svg" alt="" draggable="false">
+              <span class="onboarding-speech-bubble">“Start with just ₹1.”</span>
+              <span class="onboarding-coin onboarding-coin-one" aria-hidden="true">₹</span>
+              <span class="onboarding-coin onboarding-coin-two" aria-hidden="true">₹</span>
+            </div>
+            <p class="dialog-eyebrow">A SMALLER FIRST STEP</p>
+            <h2 id="onboarding-solution-title">Meet Save365.</h2>
+            <p class="dialog-description onboarding-scene-copy" id="onboarding-copy-1">Pick one small amount you can set aside. Even ₹1 is a start worth celebrating.</p>
+          </section>
+          <section class="onboarding-scene" data-onboarding-step="2" aria-labelledby="onboarding-challenge-title" hidden>
+            <div class="onboarding-art" data-mood="challenge">
+              <img src="assets/images/onboarding-characters.svg" alt="" draggable="false">
+              <span class="onboarding-speech-bubble">“Every amount, once.”</span>
+              <span class="onboarding-coin onboarding-coin-one" aria-hidden="true">₹</span>
+              <span class="onboarding-coin onboarding-coin-two" aria-hidden="true">₹</span>
+            </div>
+            <p class="dialog-eyebrow">YOUR YEAR, YOUR PACE</p>
+            <h2 id="onboarding-challenge-title">365 unique amounts.</h2>
+            <p class="dialog-description onboarding-scene-copy" id="onboarding-copy-2">Save ₹1 through ₹365 once each, in any order. Leap years add one extra amount: ₹366.</p>
+          </section>
+          <section class="onboarding-scene" data-onboarding-step="3" aria-labelledby="onboarding-result-title" hidden>
+            <div class="onboarding-art onboarding-result-art" data-mood="celebrate">
+              <img src="assets/images/onboarding-characters.svg" alt="" draggable="false">
+              <span class="onboarding-speech-bubble">“Look how it adds up!”</span>
+              <span class="onboarding-coin onboarding-coin-one" aria-hidden="true">₹</span>
+              <span class="onboarding-coin onboarding-coin-two" aria-hidden="true">₹</span>
+            </div>
+            <p class="dialog-eyebrow">SMALL SAVINGS. BIG DREAMS.</p>
+            <h2 id="onboarding-result-title">The full-year total</h2>
+            <p class="onboarding-count-total" id="onboarding-count-total" aria-live="polite">₹0</p>
+            <p class="dialog-description onboarding-scene-copy" id="onboarding-copy-3"><span id="onboarding-result-copy">If you save each amount once in a normal year, they add up to ₹66,795.</span></p>
+          </section>
+          <section class="onboarding-scene" data-onboarding-step="4" aria-labelledby="onboarding-flex-title" hidden>
+            <div class="onboarding-art" data-mood="friendly">
+              <img src="assets/images/onboarding-characters.svg" alt="" draggable="false">
+              <span class="onboarding-speech-bubble">“There’s no fixed order.”</span>
+              <span class="onboarding-coin onboarding-coin-one" aria-hidden="true">₹</span>
+              <span class="onboarding-coin onboarding-coin-two" aria-hidden="true">₹</span>
+            </div>
+            <p class="dialog-eyebrow">FLEXIBLE BY DESIGN</p>
+            <h2 id="onboarding-flex-title">Save when it works for you.</h2>
+            <p class="dialog-description onboarding-scene-copy" id="onboarding-copy-4">Choose any pending amount. You can save several different amounts on the same day—no sequence or daily deadline.</p>
+          </section>
+          <section class="onboarding-scene" data-onboarding-step="5" aria-labelledby="onboarding-practice-title" hidden>
+            <div class="onboarding-demo">
+              <p class="dialog-eyebrow">TRY A SAFE DEMO</p>
+              <h2 id="onboarding-practice-title">Tap a few amounts.</h2>
+              <p class="dialog-description onboarding-scene-copy" id="onboarding-copy-5">This practice is only a preview. It never creates or changes real savings.</p>
+              <div class="onboarding-demo-grid" role="group" aria-label="Demo savings amounts">
+                <button type="button" data-demo-amount="1" aria-pressed="false">₹1</button>
+                <button type="button" data-demo-amount="5" aria-pressed="false">₹5</button>
+                <button type="button" data-demo-amount="10" aria-pressed="false">₹10</button>
+                <button type="button" data-demo-amount="25" aria-pressed="false">₹25</button>
+                <button type="button" data-demo-amount="50" aria-pressed="false">₹50</button>
+              </div>
+              <p class="onboarding-demo-total">Demo total <strong id="onboarding-demo-total">₹0</strong></p>
+              <p class="onboarding-demo-feedback" id="onboarding-demo-feedback" role="status" aria-live="polite">Choose a tile to see it marked saved.</p>
+            </div>
+          </section>
+          <section class="onboarding-scene" data-onboarding-step="6" aria-labelledby="onboarding-features-title" hidden>
+            <div class="onboarding-feature-art" aria-hidden="true">
+              <span><svg class="icon"><use href="#icon-sparkle"></use></svg></span>
+              <span><svg class="icon"><use href="#icon-history"></use></svg></span>
+              <span><svg class="icon"><use href="#icon-analytics"></use></svg></span>
+              <span><svg class="icon"><use href="#icon-flame"></use></svg></span>
+              <span><svg class="icon"><use href="#icon-trophy"></use></svg></span>
+              <span><svg class="icon"><use href="#icon-bell"></use></svg></span>
+            </div>
+            <p class="dialog-eyebrow">YOUR SAVINGS TOOLKIT</p>
+            <h2 id="onboarding-features-title">Helpful, all in one place.</h2>
+            <div class="onboarding-feature-list onboarding-scene-copy" id="onboarding-copy-6">
+              <p><strong>Smart Savings</strong> finds amounts that fit your budget.</p>
+              <p><strong>History &amp; Analytics</strong> show your real progress.</p>
+              <p><strong>Streaks &amp; Achievements</strong> celebrate your consistency.</p>
+              <p><strong>Reminders</strong> help you remember, when you want them.</p>
+            </div>
+          </section>
+          <section class="onboarding-scene" data-onboarding-step="7" aria-labelledby="onboarding-personal-title" hidden>
+            <div class="onboarding-art" data-mood="friendly">
+              <img src="assets/images/onboarding-characters.svg" alt="" draggable="false">
+              <span class="onboarding-speech-bubble">“Let's make this journey yours.”</span>
+              <span class="onboarding-coin onboarding-coin-one" aria-hidden="true">₹</span>
+              <span class="onboarding-coin onboarding-coin-two" aria-hidden="true">₹</span>
+            </div>
+            <p class="dialog-eyebrow">ONE LAST STEP</p>
+            <h2 id="onboarding-personal-title">What should we call you?</h2>
+            <p class="dialog-description onboarding-scene-copy" id="onboarding-copy-7">Add your name for a personal greeting, or continue as Guest. This is optional.</p>
+            <label class="note-field onboarding-name-field" for="welcome-name-input">
+              <span>Your name (optional)</span>
+              <input id="welcome-name-input" type="text" maxlength="80" autocomplete="name" placeholder="What should we call you?">
+            </label>
+            <p class="settings-feedback" id="welcome-feedback" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+        <div class="onboarding-dots" aria-hidden="true">
+          <span data-onboarding-indicator></span><span data-onboarding-indicator></span>
+          <span data-onboarding-indicator></span><span data-onboarding-indicator></span>
+          <span data-onboarding-indicator></span><span data-onboarding-indicator></span>
+          <span data-onboarding-indicator></span><span data-onboarding-indicator></span>
+        </div>
+        <div class="onboarding-controls">
+          <button class="dialog-button dialog-button-secondary" id="onboarding-back" type="button" disabled>Back</button>
+          <button class="dialog-button dialog-button-primary" id="onboarding-continue" type="button">Continue</button>
+          <button class="dialog-button dialog-button-primary" id="continue-welcome" type="button" hidden>Let's Start Saving</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog settings-dialog" id="backup-restore-dialog" aria-labelledby="restore-title">
+      <div class="dialog-card">
+        <span class="dialog-icon dialog-icon-warning"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"></use></svg></span>
+        <p class="dialog-eyebrow">REVIEW BEFORE RESTORING</p>
+        <h2 id="restore-title">Replace current data?</h2>
+        <p class="dialog-description" id="restore-summary"></p>
+        <p class="settings-note">Restoring replaces all current transactions, settings, and achievement metadata with the backup contents.</p>
+        <label class="settings-switch restore-export-option"><span><strong>Export current data first</strong><small>Download a backup of this device before replacing it.</small></span><input id="export-before-restore" type="checkbox" checked></label>
+        <div class="dialog-actions"><button class="dialog-button dialog-button-secondary" id="cancel-restore" type="button" data-initial-focus>Cancel</button><button class="dialog-button dialog-button-danger" id="confirm-restore" type="button">Restore backup</button></div>
+      </div>
+    </dialog>
+
+    <div class="toast-container" id="toast-container" aria-label="In-app messages" aria-live="polite"></div>
+  </body>
+</html>

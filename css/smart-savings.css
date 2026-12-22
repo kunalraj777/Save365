@@ -1,0 +1,572 @@
+.smart-savings-section {
+  display: grid;
+  gap: 24px;
+}
+
+.smart-heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.smart-heading-row h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(29px, 3.2vw, 40px);
+  letter-spacing: -1.6px;
+  line-height: 1.1;
+}
+
+.smart-heading-row .welcome-copy {
+  margin: 8px 0 0;
+}
+
+.smart-intro-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px 22px;
+  border-color: rgba(20, 132, 90, 0.18);
+  background: var(--color-green-pale);
+}
+
+.smart-intro-icon,
+.smart-summary-icon,
+.smart-empty-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--color-green-soft);
+  color: var(--color-green);
+}
+
+.smart-intro-icon .icon,
+.smart-summary-icon .icon,
+.smart-empty-icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.smart-intro-card h2,
+.smart-summary-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 15px;
+  letter-spacing: -0.3px;
+}
+
+.smart-intro-card p {
+  max-width: 760px;
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.smart-planner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(245px, 0.8fr);
+  gap: 16px;
+}
+
+.smart-controls-card,
+.smart-year-summary {
+  min-width: 0;
+  padding: 24px;
+}
+
+.smart-section-heading .eyebrow,
+.smart-summary-heading .eyebrow {
+  margin: 0 0 6px;
+}
+
+.smart-section-heading h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 20px;
+  letter-spacing: -0.6px;
+}
+
+.smart-section-heading > p:not(.eyebrow) {
+  margin: 5px 0 0;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.smart-field-label {
+  display: block;
+  margin: 20px 0 7px;
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.smart-budget-input-wrap {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface-soft);
+  color: var(--color-green);
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.smart-budget-input-wrap:focus-within {
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 3px rgba(20, 132, 90, 0.12);
+}
+
+.smart-budget-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.smart-budget-input-wrap input:focus-visible {
+  outline: 0;
+}
+
+.smart-budget-input-wrap input::-webkit-inner-spin-button,
+.smart-budget-input-wrap input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.smart-field-help,
+.smart-field-error {
+  margin: 6px 0 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.smart-field-error {
+  color: #b4413c;
+}
+
+.smart-budget-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.smart-budget-presets button {
+  min-width: 58px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 650;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.smart-budget-presets button:hover,
+.smart-budget-presets button:focus-visible {
+  border-color: var(--color-green);
+  background: var(--color-green-pale);
+  color: var(--color-green-dark);
+}
+
+.smart-strategy-label {
+  margin-top: 21px;
+}
+
+.smart-strategy-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  background: var(--color-surface-soft);
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.smart-year-summary {
+  background:
+    radial-gradient(ellipse at 100% 0%, var(--color-green-pale), transparent 62%),
+    var(--color-surface);
+}
+
+.smart-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.smart-summary-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.smart-summary-list {
+  display: grid;
+  gap: 0;
+  margin: 20px 0 0;
+}
+
+.smart-summary-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.smart-summary-list dt {
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.smart-summary-list dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 750;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.smart-summary-note {
+  margin: 11px 0 0;
+  color: var(--color-text-faint);
+  font-size: 9px;
+}
+
+.smart-insights-section,
+.smart-recommendations-section {
+  display: grid;
+  gap: 14px;
+}
+
+.smart-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.smart-insight-card {
+  min-width: 0;
+  padding: 17px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  background: var(--color-surface);
+  box-shadow: var(--color-shadow);
+}
+
+.smart-insight-card h3 {
+  margin: 0;
+  color: var(--color-green-dark);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.smart-insight-card p {
+  margin: 7px 0 0;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.smart-recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  align-items: stretch;
+  gap: 14px;
+}
+
+.smart-recommendation-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 19px;
+  border: 1px solid var(--color-border);
+  border-radius: 17px;
+  background: var(--color-surface);
+  box-shadow: var(--color-shadow);
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.smart-recommendation-card:hover {
+  border-color: rgba(20, 132, 90, 0.42);
+  box-shadow: var(--color-shadow-strong);
+  transform: translateY(-2px);
+}
+
+.smart-recommendation-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.smart-recommendation-topline h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 14px;
+  letter-spacing: -0.3px;
+}
+
+.smart-recommendation-badge {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-green-soft);
+  color: var(--color-green-dark);
+  font-size: 8px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.smart-recommendation-total {
+  margin: 16px 0 0;
+  color: var(--color-green-dark);
+  font-size: 27px;
+  font-weight: 780;
+  letter-spacing: -1px;
+}
+
+.smart-recommendation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.smart-amount-list {
+  display: flex;
+  max-height: 106px;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow-y: auto;
+  margin: 16px 0 18px;
+  padding: 0;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.smart-amount-list li {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-soft);
+  color: var(--color-text-muted);
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.smart-recommendation-select {
+  width: 100%;
+  min-height: 46px;
+  margin-top: auto;
+  border: 0;
+  border-radius: 11px;
+  background: var(--color-green);
+  color: var(--color-on-green);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 750;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.smart-recommendation-select:hover {
+  background: var(--color-green-dark);
+}
+
+.smart-recommendation-select:active {
+  transform: scale(0.985);
+}
+
+.smart-empty-state {
+  padding: 30px 20px;
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.smart-empty-icon {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 12px;
+}
+
+.smart-empty-state h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 15px;
+}
+
+.smart-empty-state p {
+  max-width: 440px;
+  margin: 6px auto 0;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.smart-more-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0 16px;
+  padding: 21px;
+}
+
+.smart-more-card .placeholder-icon {
+  margin: 0;
+}
+
+.smart-more-card .eyebrow {
+  margin: 0 0 4px;
+}
+
+.smart-more-card h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+.smart-more-card p:not(.eyebrow) {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.smart-more-card .dialog-button {
+  min-height: 44px;
+}
+
+.smart-batch-dialog .dialog-card {
+  width: min(100%, 540px);
+}
+
+.smart-batch-dialog-card {
+  max-height: min(86vh, 760px);
+}
+
+.smart-batch-amounts-wrap {
+  margin-top: 15px;
+  text-align: left;
+}
+
+.smart-batch-amounts-wrap > p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.smart-batch-amounts {
+  display: flex;
+  max-height: 118px;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow-y: auto;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.smart-batch-amounts li {
+  padding: 5px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-soft);
+  color: var(--color-text);
+  font-size: 9px;
+  font-weight: 650;
+}
+
+@media (max-width: 760px) {
+  .smart-savings-section {
+    gap: 20px;
+  }
+
+  .smart-planner-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .smart-controls-card,
+  .smart-year-summary {
+    padding: 19px;
+  }
+
+  .smart-more-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .smart-more-card .dialog-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .smart-heading-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .smart-heading-row h1 {
+    font-size: 27px;
+  }
+
+  .smart-intro-card {
+    gap: 11px;
+    padding: 16px;
+  }
+
+  .smart-intro-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .smart-recommendation-card {
+    padding: 16px;
+  }
+
+  .smart-batch-dialog .dialog-card {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smart-budget-presets button,
+  .smart-recommendation-card,
+  .smart-recommendation-select {
+    transition: none;
+  }
+}

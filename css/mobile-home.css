@@ -1,0 +1,454 @@
+.home-actions {
+  display: grid;
+  grid-template-columns: auto auto minmax(210px, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.home-start-saving,
+.home-smart-shortcut,
+.quick-save-controls button,
+.quick-save-review {
+  min-height: 48px;
+  border: 0;
+  border-radius: 13px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.quick-save-presets {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.quick-save-presets button {
+  min-height: 44px;
+  flex: 1 1 0;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.home-start-saving {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  background: var(--color-green);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(20, 132, 90, 0.18);
+}
+
+.home-start-saving:hover,
+.home-start-saving:focus-visible {
+  background: var(--color-green-dark);
+}
+
+.home-action-arrow {
+  width: 16px;
+  height: 16px;
+}
+
+.home-smart-shortcut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.quick-save {
+  min-width: 0;
+}
+
+.quick-save > label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.quick-save-controls {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+}
+
+.quick-save-controls input {
+  width: 72px;
+  min-height: 44px;
+  padding: 0 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.quick-save-controls button,
+.quick-save-review {
+  padding: 0 13px;
+  background: var(--color-green-soft);
+  color: var(--color-green-dark);
+}
+
+.quick-save-result,
+#quick-save-result {
+  min-height: 15px;
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.quick-save-review {
+  min-height: 40px;
+  margin-top: 5px;
+}
+
+.home-gamification-card > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.home-gamification-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.momentum-toggle {
+  display: none;
+}
+
+.home-achievements-link {
+  margin: 12px 0;
+}
+
+.coin-drop-effect {
+  position: fixed;
+  z-index: 20;
+  top: calc(76px + env(safe-area-inset-top, 0px));
+  right: 38px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 2px solid #fff4bd;
+  border-radius: 50%;
+  background: #eab839;
+  color: #684908;
+  font-size: 13px;
+  font-weight: 800;
+  pointer-events: none;
+  animation: save365-coin-drop 520ms cubic-bezier(0.25, 0.75, 0.4, 1) both;
+}
+
+@keyframes save365-coin-drop {
+  0% { opacity: 0; transform: translateY(-38px) rotate(-35deg) scale(0.7); }
+  25% { opacity: 1; }
+  72% { opacity: 1; transform: translateY(36px) rotate(15deg) scale(1); }
+  100% { opacity: 0; transform: translateY(52px) rotate(25deg) scale(0.84); }
+}
+
+.save-screen-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.save-screen-heading h1 {
+  margin: 3px 0 0;
+  font-size: clamp(22px, 4vw, 30px);
+  letter-spacing: -0.8px;
+}
+
+.save-screen-total {
+  margin: 5px 0 0;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.save-screen-total strong {
+  margin-left: 4px;
+  color: var(--color-green-dark);
+  font-size: 13px;
+}
+
+.save-back-button {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.savings-companion {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 9px 12px;
+}
+
+.companion-art {
+  width: 74px;
+  height: 70px;
+  border-radius: 14px;
+  background: var(--color-green-soft);
+}
+
+.companion-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.companion-copy h2 {
+  margin: 3px 0;
+  font-size: 13px;
+}
+
+.companion-copy p:last-child {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.companion-percent {
+  color: var(--color-green-dark);
+  font-size: 16px;
+}
+
+body.privacy-enabled .balance-card,
+body.privacy-enabled .analytics-kpi-primary,
+body.privacy-enabled .savings-companion {
+  --privacy-mask: "••••";
+}
+
+@media (max-width: 760px) {
+  .welcome-row {
+    margin-bottom: 12px;
+  }
+
+  .welcome-copy {
+    margin-top: 5px;
+  }
+
+  .welcome-row .year-pill {
+    display: none;
+  }
+
+  .overview-grid {
+    gap: 9px;
+  }
+
+  .balance-card {
+    min-height: 132px;
+    padding: 14px 18px;
+  }
+
+  .balance-amount {
+    margin-top: 9px;
+    font-size: 32px;
+  }
+
+  .balance-card .card-footnote {
+    font-size: 10px;
+  }
+
+  .balance-decoration {
+    right: 17px;
+    bottom: 14px;
+    transform: scale(0.8);
+    transform-origin: bottom right;
+  }
+
+  .progress-card {
+    min-height: 156px;
+    padding: 14px 17px;
+  }
+
+  .progress-track {
+    margin-top: 12px;
+  }
+
+  .progress-divider {
+    margin: 10px 0 8px;
+  }
+
+  .home-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .home-start-saving {
+    min-height: 54px;
+    grid-column: 1 / -1;
+    font-size: 15px;
+  }
+
+  .home-smart-shortcut {
+    min-height: 46px;
+    font-size: 12px;
+  }
+
+  .quick-save {
+    grid-column: 1 / -1;
+    padding: 9px 11px;
+    border: 1px solid var(--color-border);
+    border-radius: 13px;
+    background: var(--color-surface);
+  }
+
+  .quick-save-controls {
+    gap: 8px;
+  }
+
+  .quick-save-controls input {
+    width: auto;
+    flex: 1 1 70px;
+  }
+
+  .quick-save-controls button {
+    flex: 0 0 auto;
+    font-size: 11px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .stats-grid .mini-stat:nth-child(2) {
+    display: none;
+  }
+
+  .stats-grid .mini-stat {
+    min-height: 75px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 9px;
+  }
+
+  .stats-grid .mini-stat-icon {
+    width: 29px;
+    height: 29px;
+    flex: 0 0 auto;
+  }
+
+  .stats-grid .mini-stat-label {
+    font-size: 9px;
+  }
+
+  .stats-grid .mini-stat-value {
+    margin-top: 2px;
+    font-size: 15px;
+  }
+
+  .home-gamification-card {
+    margin-top: 10px;
+    padding: 0 13px 12px;
+  }
+
+  .home-gamification-heading {
+    min-height: 54px;
+    justify-content: space-between;
+    margin: 0;
+  }
+
+  .home-gamification-heading .eyebrow {
+    margin-bottom: 2px;
+    font-size: 8px;
+  }
+
+  .home-gamification-heading h2 {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .momentum-toggle {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--color-text-muted);
+    border-bottom: 2px solid var(--color-text-muted);
+    transform: rotate(45deg);
+    transition: transform 160ms ease;
+  }
+
+  .home-gamification-card[open] .momentum-toggle {
+    transform: rotate(225deg);
+  }
+
+  .home-gamification-card:not([open]) {
+    padding-bottom: 0;
+  }
+
+  .home-achievements-link {
+    margin: 0 0 10px;
+  }
+
+  #home-challenge-slot {
+    display: none;
+  }
+
+  .save-section #save-challenge-slot > .challenge-card {
+    margin-top: 0;
+  }
+
+  .save-screen-heading {
+    margin-bottom: 12px;
+  }
+
+  .save-screen-heading h1 {
+    font-size: 21px;
+  }
+
+  .save-back-button {
+    min-width: 44px;
+    padding: 0 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-smart-shortcut {
+    padding: 0 8px;
+  }
+
+  .stats-grid .mini-stat {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .stats-grid .mini-stat-label {
+    font-size: 8px;
+  }
+}
